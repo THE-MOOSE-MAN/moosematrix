@@ -1,7 +1,7 @@
 # -------------------------------
 # 1. Base deps (install all deps for workspaces)
 # -------------------------------
-FROM node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS deps
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS deps
 WORKDIR /app
 
 RUN apk add --no-cache libc6-compat
@@ -20,7 +20,7 @@ RUN npm install --workspaces
 # -------------------------------
 # 2. Build the app
 # -------------------------------
-FROM node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS build
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS build
 WORKDIR /app
 
 COPY --from=deps /app ./
@@ -41,7 +41,7 @@ RUN cd apps/moosematrix && npm test
 # -------------------------------
 # 3. Production runtime
 # -------------------------------
-FROM node:24.22.1-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53 AS runner
+FROM node:24.23.0-alpine@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS runner
 WORKDIR /app/apps/moosematrix
 
 RUN apk add --no-cache dumb-init curl
