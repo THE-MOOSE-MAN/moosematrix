@@ -32,7 +32,7 @@ export default function Library() {
             placeholder="Search research, writeups and essays"
             emptyHtml={
               "<p>Nothing published here yet. The first research notes, writeups and essays are being written. Meanwhile, see " +
-              '<a href="/builds">Projects</a>, read <a href="https://mooseman.moosematrix.com/moose-mumbles">Moose Mumbles</a>, or ' +
+              '<a href="/builds">Projects</a>, read <a href="https://mooseman.dev/writing.html">Moose Mumbles</a>, or ' +
               '<a href="/search">search the site</a>.</p>'
             }
           />

@@ -19,7 +19,7 @@ const QUICK = [
   { href: "/builds", icon: "▣", label: "Projects" },
   { href: "/library", icon: "▤", label: "Library" },
   { href: "/search?q=reverse%20engineering", icon: "⌘", label: "Reverse Engineering" },
-  { href: "https://mooseman.moosematrix.com/moose-mumbles", icon: "⚑", label: "Moose Mumbles" },
+  { href: "https://mooseman.dev/writing.html", icon: "⚑", label: "Moose Mumbles" },
   { href: "https://merch.moosematrix.com/", icon: "♧", label: "Shop" },
 ];
 
@@ -163,9 +163,9 @@ export default function Home() {
           <div>
             <div className="mm-col-head">
               <h2 className="mm-display">FROM THE MOOSE MAN</h2>
-              <a className="mm-text-link" href="https://mooseman.moosematrix.com/">[ VISIT → ]</a>
+              <a className="mm-text-link" href="https://mooseman.dev/">[ VISIT → ]</a>
             </div>
-            <a className="mm-entry" href="https://mooseman.moosematrix.com/moose-mumbles">
+            <a className="mm-entry" href="https://mooseman.dev/writing.html">
               <span className="mm-thumb" aria-hidden="true" />
               <span>
                 <small className="mm-micro">LIVE · BLOG</small>
@@ -200,7 +200,7 @@ export default function Home() {
             </p>
             <div className="mm-studio-links">
               <a className="mm-text-link" href="/about">[ ABOUT THE STUDIO → ]</a>
-              <a className="mm-text-link" href="https://mooseman.moosematrix.com/">[ THE MOOSE MAN → ]</a>
+              <a className="mm-text-link" href="https://mooseman.dev/">[ THE MOOSE MAN → ]</a>
             </div>
           </div>
           <div>

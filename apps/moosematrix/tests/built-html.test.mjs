@@ -13,7 +13,7 @@ const between = (h, a, b) => { const i = h.indexOf(a); assert.ok(i >= 0, a); con
 const srText = (h1) => { const m = h1.match(/<span class="mmx-tw-sr">(.*?)<\/span><span class="mmx-tw-a"/); assert.ok(m, "mmx-tw-sr"); return { html: m[1], text: strip(m[1]) }; };
 const links = (h) => [...h.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], strip(m[2])]);
 const pages = ["index.html", "research.html", "library.html", "search.html", "lab.html", "builds.html", "about.html", "contact.html", "security.html", "subsidiaries.html", "privacy.html", "terms.html"];
-const NAV = [["/research", "Research"], ["https://mooseman.moosematrix.com/moose-mumbles", "Moose Mumbles"], ["https://m2.moosematrix.com/", "Moo$e Money"], ["https://merch.moosematrix.com/", "Shop"], ["/about", "About"]];
+const NAV = [["/research", "Research"], ["https://mooseman.dev/writing.html", "Moose Mumbles"], ["https://m2.moosematrix.com/", "Moo$e Money"], ["https://merch.moosematrix.com/", "Shop"], ["/about", "About"]];
 
 test("every page: tokens header with the moose-head nav, search overlay and footer; skip link targets #main", () => {
   for (const f of pages) {
@@ -40,7 +40,7 @@ test("CSP-safe and policy-safe markup on every page", () => {
     assert.ok(!/\son[a-z]+="/.test(h), f + ": no inline handlers");
     assert.ok(!new RegExp("target=.?_" + "blank").test(h), f + ": same-tab links only"); // split so the CI new-tab grep does not flag this test
     assert.ok(!/https:\/\/moosematrix\.com\/(projects|lab|shop|library|search)\//.test(h), f + ": v5 placeholder paths are mapped");
-    for (const [href] of links(h)) assert.match(href, /^(\/|#|mailto:[a-z]+@moosematrix\.com$|https:\/\/([a-z0-9-]+\.)?(moosematrix\.com|wardoglabs\.com)(\/|$))/, `${f}: ${href}`);
+    for (const [href] of links(h)) assert.match(href, /^(\/|#|mailto:[a-z]+@moosematrix\.com$|https:\/\/(([a-z0-9-]+\.)?(moosematrix\.com|wardoglabs\.com)|mooseman\.dev)(\/|$))/, `${f}: ${href}`);
     const ext = [...h.matchAll(/<script[^>]+src="([^"]+)"|<link[^>]+rel="(?:stylesheet|preload|modulepreload|icon|manifest)"[^>]+href="([^"]+)"/g)].map((m) => m.slice(1).find(Boolean)).filter((u) => /^(https?:)?\/\//.test(u));
     assert.deepEqual(ext, [], f + ": no third-party scripts, styles or fonts");
   }

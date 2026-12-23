@@ -54,7 +54,7 @@ app.prepare().then(() => {
   //    fixed value, never an echo, and there is no Allow-Credentials. Plain GET, so no preflight.
   // ----------------------------
   const indexCors = (res) => {
-    res.setHeader("Access-Control-Allow-Origin", "https://mooseman.moosematrix.com");
+    res.setHeader("Access-Control-Allow-Origin", "https://mooseman.dev");
     res.setHeader("Vary", "Origin");
     res.setHeader("Cache-Control", "public, max-age=300");
     res.setHeader("X-Content-Type-Options", "nosniff");

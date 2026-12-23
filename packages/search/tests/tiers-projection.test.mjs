@@ -87,18 +87,18 @@ test("no mooseman items in non-mooseman indexes; mooseman index holds only moose
   const mm = canary("mumble");
   const records = [
     rec({ id: "lib" }),
-    rec({ id: "mum", site: "mooseman", section: "mumbles", url: "https://mooseman.moosematrix.com/moose-mumbles/x/", title: mm }),
+    rec({ id: "mum", site: "mooseman", section: "mumbles", url: "https://mooseman.dev/writing.html", title: mm }),
   ];
   for (const site of ["moosematrix", "m2", "merch"]) {
     const out = JSON.stringify(buildIndex(records, { site, now: NOW }));
-    assert.ok(!out.includes(mm) && !out.includes("mooseman.moosematrix.com"));
+    assert.ok(!out.includes(mm) && !out.includes("mooseman.dev"));
   }
   const own = buildIndex(records, { site: "mooseman", now: NOW });
   assert.deepEqual(own.items.map((i) => i.id), ["mum"]);
   assert.equal(belongsTo("mooseman", "moosematrix"), false);
   assert.equal(belongsTo("evil", "moosematrix"), false);
   // client side too
-  const r = parseIndex(envelope([item({ id: "m", site: "mooseman", section: "mumbles", url: "https://mooseman.moosematrix.com/x" })]), "moosematrix");
+  const r = parseIndex(envelope([item({ id: "m", site: "mooseman", section: "mumbles", url: "https://mooseman.dev/x" })]), "moosematrix");
   assert.equal(r.items.length, 0);
   assert.equal(r.dropped[0].reason, "mooseman-item-off-mooseman");
 });

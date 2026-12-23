@@ -17,7 +17,7 @@ const ACCEPT = [
   ["/library/x/", "https://moosematrix.com/library/x/"],
   ["https://moosematrix.com/a?b=1#c", "https://moosematrix.com/a?b=1#c"],
   ["https://MOOSEMATRIX.com:443/a", "https://moosematrix.com/a"],
-  ["https://mooseman.moosematrix.com/moose-mumbles/", "https://mooseman.moosematrix.com/moose-mumbles/"],
+  ["https://mooseman.dev/writing.html", "https://mooseman.dev/writing.html"],
   ["https://m2.moosematrix.com/", "https://m2.moosematrix.com/"],
   ["https://merch.moosematrix.com/", "https://merch.moosematrix.com/"],
 ];

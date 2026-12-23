@@ -45,7 +45,7 @@ const SHIPPED_RULES = [
   [/\blocalStorage\b|\bsessionStorage\b|\bdocument\.cookie\b|\bsendBeacon\b|\bXMLHttpRequest\b|\bWebSocket\b|\bimportScripts\b|\bindexedDB\b|\bEventSource\b/, "storage/beacon/other network API"],
 ];
 const ALLOWED_URLS = [
-  "https://moosematrix.com", "https://mooseman.moosematrix.com", "https://m2.moosematrix.com",
+  "https://moosematrix.com", "https://mooseman.dev", "https://m2.moosematrix.com",
   "https://merch.moosematrix.com", "http://www.w3.org/2000/svg", "https://json-schema.org/draft/2020-12/schema",
 ];
 

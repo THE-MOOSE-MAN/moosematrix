@@ -18,7 +18,7 @@ before(async () => {
 });
 after(() => srv && srv.kill());
 
-const MOOSEMAN = "https://mooseman.moosematrix.com";
+const MOOSEMAN = "https://mooseman.dev";
 const opt = (p, origin = MOOSEMAN) => fetch(base + p, { method: "OPTIONS", headers: { Origin: origin, "Access-Control-Request-Method": "GET" } });
 
 test("OPTIONS /search-index.json: 204, fixed mooseman origin, GET/HEAD only, no credentials", async () => {

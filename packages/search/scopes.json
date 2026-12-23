@@ -8,5 +8,5 @@
     { "id": "ctf", "label": "CTF", "sections": ["ctf"] },
     { "id": "money", "label": "Moo$e Money", "sections": ["money"] }
   ],
-  "mumblesLinkOut": "https://mooseman.moosematrix.com/moose-mumbles/?mm-scope=mumbles"
+  "mumblesLinkOut": "https://mooseman.dev/writing.html"
 }

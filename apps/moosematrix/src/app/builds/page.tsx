@@ -61,8 +61,8 @@ const PROJECTS: Build[] = [
   },
   {
     name: "Moose Mumbles",
-    host: "mooseman.moosematrix.com",
-    href: "https://mooseman.moosematrix.com",
+    host: "mooseman.dev",
+    href: "https://mooseman.dev/writing.html",
     status: "Live",
     desc: "Writeups, reviews and notes in public.",
     cta: "Read Mumbles",
