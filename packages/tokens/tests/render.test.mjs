@@ -19,7 +19,7 @@ test("nav.json validates and has the expected main list", () => {
   validateNav(nav);
   assert.deepEqual(nav.main.map((l) => l.id), ["research", "moose-mumbles", "money", "shop", "about"]);
   assert.deepEqual(nav.main.map((l) => l.tick), [3, 2, 1, 2, 3]);
-  assert.equal(nav.main.find((l) => l.id === "moose-mumbles").href, "https://mooseman.moosematrix.com/moose-mumbles");
+  assert.equal(nav.main.find((l) => l.id === "moose-mumbles").href, "https://mooseman.dev/writing.html");
   assert.deepEqual(nav.research.children.map((l) => l.id), ["projects", "lab", "library"]);
   assert.ok(!nav.main.some((l) => /home/i.test(l.label)), "no Home item");
   assert.equal(nav.version, JSON.parse(read("package.json")).version);
@@ -62,7 +62,7 @@ test("m2 site row lists Home, Tools, Roadmap and About; current marks that link 
   assert.equal((tools.match(/aria-current/g) || []).length, 1, "only the site-row link");
   const moose = renderHeader({ site: "mooseman", current: "mooseman-home" });
   assert.ok(rowOf(moose).includes('aria-label="The Moose Man"'));
-  assert.match(rowOf(moose), /href="https:\/\/mooseman\.moosematrix\.com\/" aria-current="page">Home<\/a>/);
+  assert.match(rowOf(moose), /href="https:\/\/mooseman\.dev\/" aria-current="page">Home<\/a>/);
   assert.equal((rowOf(moose).match(/aria-current="page"/g) || []).length, 1);
 });
 

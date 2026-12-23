@@ -175,7 +175,7 @@ test("posts A–D: no mooseman item in any other site's index; canaries absent; 
   const B = { author: canary("b-author"), body: canary("b-body"), id: canary("b-id").toLowerCase(), slug: canary("b-slug"), label: canary("b-label"), alt: canary("b-alt") };
   const D = { slug: canary("d-slug") };
   const base = { site: "mooseman", section: "mumbles", type: "post" };
-  const url = (slug) => `https://mooseman.moosematrix.com/moose-mumbles/${slug}/`;
+  const url = (slug) => `https://mooseman.dev/${slug}.html`;
   const records = [
     rec({ ...base, id: A.id, title: A.title, summary: A.teaser, url: url(A.slug), author: A.author, label: A.label, alt: A.alt }),
     rec({ ...base, id: B.id, title: "Clean title B", summary: "Clean teaser B", url: url(B.slug), author: B.author, body: B.body, label: B.label, alt: B.alt }),

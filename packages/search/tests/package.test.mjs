@@ -35,7 +35,7 @@ test("overlay: one dialog, aria-modal, labelled, scope radios in the defined ord
 });
 
 test("Moose Mumbles chip: exact allowlisted link-out off mooseman, local radio on mooseman", () => {
-  assert.equal(MUMBLES_LINK_OUT, "https://mooseman.moosematrix.com/moose-mumbles/?mm-scope=mumbles");
+  assert.equal(MUMBLES_LINK_OUT, "https://mooseman.dev/writing.html");
   for (const site of ["moosematrix", "m2", "merch"]) {
     const h = renderOverlay({ site });
     const links = [...h.matchAll(/<a [^>]*href="([^"]*)"/g)].map((m) => m[1]);

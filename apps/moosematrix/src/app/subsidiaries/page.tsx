@@ -28,8 +28,8 @@ const DOORS: Door[] = [
   },
   {
     name: "Moose Mumbles",
-    href: "https://mooseman.moosematrix.com",
-    subdomain: "mooseman.moosematrix.com",
+    href: "https://mooseman.dev/writing.html",
+    subdomain: "mooseman.dev",
     desc: "Tech deep-dives, reviews and notes on Moose Mumbles.",
     status: "Live",
     focus: ["Moose Mumbles", "Reviews"],

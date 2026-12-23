@@ -41,7 +41,7 @@ The one search component for every Moose Matrix site. It's a modal overlay that 
 
 All, Library (library and projects), Moose Mumbles, Reading Room, CTF, Moo$e Money (`scopes.json`, the same as `SCOPES` in `search-core.mjs`).
 
-Off mooseman, **Moose Mumbles** is a same-tab link to one fixed URL, `https://mooseman.moosematrix.com/moose-mumbles/?mm-scope=mumbles`. It never carries the query, the referrer (`rel="noreferrer"`, `referrerpolicy="no-referrer"`) or any other data. On mooseman, `?mm-scope=<known scope>` opens the overlay pre-scoped; anything else is ignored.
+Off mooseman, **Moose Mumbles** is a same-tab link to one fixed URL, `https://mooseman.dev/writing.html`. It never carries the query, the referrer (`rel="noreferrer"`, `referrerpolicy="no-referrer"`) or any other data. On mooseman, `?mm-scope=<known scope>` opens the overlay pre-scoped; anything else is ignored.
 
 ## Index contract
 

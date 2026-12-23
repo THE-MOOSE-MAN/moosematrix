@@ -16,7 +16,7 @@ export const INDEX_VERSION = 1;
 
 export const ORIGINS = Object.freeze({
   moosematrix: "https://moosematrix.com",
-  mooseman: "https://mooseman.moosematrix.com",
+  mooseman: "https://mooseman.dev",
   m2: "https://m2.moosematrix.com",
   merch: "https://merch.moosematrix.com",
 });
@@ -56,7 +56,7 @@ export const SCOPES = Object.freeze([
   Object.freeze({ id: "money", label: "Moo$e Money", sections: Object.freeze(["money"]) }),
 ]);
 // Fixed constant. Never built from data, the query or location.
-export const MUMBLES_LINK_OUT = "https://mooseman.moosematrix.com/moose-mumbles/?mm-scope=mumbles";
+export const MUMBLES_LINK_OUT = "https://mooseman.dev/writing.html";
 
 export const CAPS = Object.freeze({
   items: 5000, id: 128, title: 200, summary: 300, summaryPremium: 160,

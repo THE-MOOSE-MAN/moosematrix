@@ -19,7 +19,7 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
 const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types 'none'";
 const INDEX = "/search/demo/search-index.json";
 const MM_INDEX = "/search/demo/mooseman-index.json";
-const LINK_OUT = "https://mooseman.moosematrix.com/moose-mumbles/?mm-scope=mumbles";
+const LINK_OUT = "https://mooseman.dev/writing.html";
 
 const hits = [];
 const server = createServer(async (req, res) => {
@@ -226,7 +226,7 @@ await check("Moose Mumbles off mooseman: same-tab link to the fixed URL, no fetc
   const { context, page } = await fresh();
   let nav = null;
   let referer = "unset";
-  await page.route("https://mooseman.moosematrix.com/**", (route) => { nav = route.request().url(); referer = route.request().headers()["referer"]; return route.fulfill({ status: 200, contentType: "text/html", body: "<p>landing</p>" }); });
+  await page.route("https://mooseman.dev/**", (route) => { nav = route.request().url(); referer = route.request().headers()["referer"]; return route.fulfill({ status: 200, contentType: "text/html", body: "<p>landing</p>" }); });
   const pages = context.pages().length;
   await page.click("#demo-mumbles");
   await page.waitForTimeout(300);
@@ -235,7 +235,7 @@ await check("Moose Mumbles off mooseman: same-tab link to the fixed URL, no fetc
   expect(context.pages().length === pages, "opened a new tab");
   expect(indexHits().length === 0, "fetched the index");
   await page.goto(PAGE, { waitUntil: "load" });
-  await page.route("https://mooseman.moosematrix.com/**", (route) => { nav = route.request().url(); referer = route.request().headers()["referer"]; return route.fulfill({ status: 200, contentType: "text/html", body: "<p>landing</p>" }); });
+  await page.route("https://mooseman.dev/**", (route) => { nav = route.request().url(); referer = route.request().headers()["referer"]; return route.fulfill({ status: 200, contentType: "text/html", body: "<p>landing</p>" }); });
   await page.keyboard.press("Control+k");
   const link = page.locator('a.mm-scope-link[data-mm-scope-link="mumbles"]');
   expect((await link.getAttribute("href")) === LINK_OUT, "chip href");

@@ -27,12 +27,12 @@ export const HREF_MAP = {
 // TODO(tokens 0.1.1): make the nav items a partial input instead of rewriting the shipped markup.
 export const NAV = [
   { label: "Research", href: "/research", tick: 3, also: ["/builds", "/lab", "/library"] },
-  { label: "Moose Mumbles", href: "https://mooseman.moosematrix.com/moose-mumbles", tick: 2 },
+  { label: "Moose Mumbles", href: "https://mooseman.dev/writing.html", tick: 2 },
   { label: "Moo$e Money", href: "https://m2.moosematrix.com/", tick: 1 },
   { label: "Shop", href: "https://merch.moosematrix.com/", tick: 2 },
   { label: "About", href: "/about", tick: 3 },
 ];
-const MENU_EXTRA = ['<a href="https://mooseman.moosematrix.com/">The Moose Man</a>', '<a href="/search" data-mm-search-open>Search</a>'];
+const MENU_EXTRA = ['<a href="https://mooseman.dev/">The Moose Man</a>', '<a href="/search" data-mm-search-open>Search</a>'];
 const escAttr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const also = (n) => (n.also ? ` data-mm-also="${n.also.join(" ")}"` : "");
 
