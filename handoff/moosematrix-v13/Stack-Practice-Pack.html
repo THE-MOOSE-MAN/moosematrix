@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Stack Visualizer Practice Pack · Moose Matrix</title>
+<style>body{font:1.05rem/1.55 system-ui;color:#15362c;background:#f8f8f2;margin:auto;padding:4vw;max-width:44rem}h1,h2{font:normal clamp(1.75rem,6vw,3.6rem)/1.1 Georgia,serif;letter-spacing:-.04em}h2{font-size:2rem}a{color:inherit;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:1.5rem}section{margin:3rem 0;break-inside:avoid} summary{cursor:pointer} .exercise {background:var(--page,#fff);padding:clamp(1rem,2vw,2rem);border:1px solid var(--rule,#d8ded8);border-radius:16px;min-width:0}
+.exercise pre {margin:0;padding:1.3em;border-radius:9px;color:#f6f2dd;background:#152e29;white-space:pre-wrap;overflow-wrap:anywhere;font:1rem/1.6 monospace}
+.exercise fieldset {margin:1.2rem 0 0;padding:0;border:0;min-width:0}
+.exercise legend {margin:0 0 .9rem;padding:0}
+.exercise label {cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;padding:.62rem .92rem;border:1px solid var(--rule,#d8ded8);border-radius:8px}
+.exercise input {margin:0;accent-color:var(--brand,#164e3c)}
+.exercise .right,.exercise .again {display:none}
+.exercise:has(.yes:checked) .right,.exercise:has(.no:checked) .again {display:block;margin-top:1rem}
+.exercise:has(.yes:checked) .right {color:var(--brand,#164e3c)}
+.exercise details {margin-top:1rem}
+.exercise summary {font-weight:bold}
+.exercise details p {margin-top:.55rem}
+ @media print{details>*{display:block!important}details::details-content{content-visibility:visible!important}nav,.right,.again,summary{display:none!important}body{font-size:11pt}section{margin:1rem 0}}</style></head>
+<body><main><strong>Moose Matrix</strong><h1>Stack Visualizer<br>Practice Pack</h1>
+<p>Trace the pseudocode by hand. Each call gets its own frame. Choose an answer, then open the explanation to compare your reasoning.</p>
+<nav><a href="#q0">1. Nested calls</a><a href="#q1">2. Local variables</a><a href="#q2">3. Early returns</a><a href="#q3">4. Recursion</a></nav>
+<section id="q0"><h2>1. Nested calls</h2><form class="exercise"><pre><code>double(n) = n × 2
+addThree(n) = n + 3
+
+main → addThree(double(4))</code></pre>
+ <fieldset><legend>What does main receive?</legend>
+ <label><input type="radio" name="answer" class="no"> 8</label> <label><input type="radio" name="answer" class="yes"> 11</label> <label><input type="radio" name="answer" class="no"> 14</label></fieldset>
+ <div aria-live="polite"><p class="right">Correct. Evaluate double(4) first. It returns 8. Then addThree(8) adds 3 and returns 11. The result would be 14 if you swapped the calls.</p><p class="again">Try again or check the explanation below.</p></div>
+ <details><summary>Worked answer</summary><p>Evaluate double(4) first. It returns 8. Then addThree(8) adds 3 and returns 11. The result would be 14 if you swapped the calls.</p></details>
+ </form></section><section id="q1"><h2>2. Local variables</h2><form class="exercise"><pre><code>shift(x)
+  x = x + 5
+  return x
+
+main
+  x = 3
+  y = shift(x)
+  return x + y</code></pre>
+ <fieldset><legend>Values are passed by copy. What does main return?</legend>
+ <label><input type="radio" name="answer" class="no"> 6</label> <label><input type="radio" name="answer" class="yes"> 11</label> <label><input type="radio" name="answer" class="no"> 16</label></fieldset>
+ <div aria-live="polite"><p class="right">Correct. The x inside shift is a copy. Its value changes from 3 to 8. The original x stays 3, so the final sum is 3 + 8 = 11.</p><p class="again">Try again or check the explanation below.</p></div>
+ <details><summary>Worked answer</summary><p>The x inside shift is a copy. Its value changes from 3 to 8. The original x stays 3, so the final sum is 3 + 8 = 11.</p></details>
+ </form></section><section id="q2"><h2>3. Early returns</h2><form class="exercise"><pre><code>adjust(n)
+  if n &lt; 5
+    return 2
+  return n + 3
+
+main → adjust(3) + adjust(6)</code></pre>
+ <fieldset><legend>What is the sum of the two return values?</legend>
+ <label><input type="radio" name="answer" class="yes"> 11</label> <label><input type="radio" name="answer" class="no"> 14</label> <label><input type="radio" name="answer" class="no"> 15</label></fieldset>
+ <div aria-live="polite"><p class="right">Correct. The first call stops at the early return and gives 2. The second skips that branch and gives 6 + 3 = 9. Together they make 11.</p><p class="again">Try again or check the explanation below.</p></div>
+ <details><summary>Worked answer</summary><p>The first call stops at the early return and gives 2. The second skips that branch and gives 6 + 3 = 9. Together they make 11.</p></details>
+ </form></section><section id="q3"><h2>4. Recursion</h2><form class="exercise"><pre><code>sumTo(n)
+  if n == 0
+    return 0
+  return n + sumTo(n − 1)
+
+main → sumTo(3)</code></pre>
+ <fieldset><legend>At its deepest point, how many sumTo frames are active, excluding main?</legend>
+ <label><input type="radio" name="answer" class="no"> 2</label> <label><input type="radio" name="answer" class="no"> 3</label> <label><input type="radio" name="answer" class="yes"> 4</label></fieldset>
+ <div aria-live="polite"><p class="right">Correct. There is a frame for 3, 2, 1 and 0. Count the base case too. As the frames return, the values are 0, 1, 3 and finally 6.</p><p class="again">Try again or check the explanation below.</p></div>
+ <details><summary>Worked answer</summary><p>There is a frame for 3, 2, 1 and 0. Count the base case too. As the frames return, the values are 0, 1, 3 and finally 6.</p></details>
+ </form></section></main></body></html>
