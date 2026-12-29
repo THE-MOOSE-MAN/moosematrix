@@ -45,11 +45,11 @@ const BIG_IDEA: Build = {
 const PROJECTS: Build[] = [
   {
     name: "Moo$e Money",
-    host: "m2.moosematrix.com",
-    href: "https://m2.moosematrix.com",
-    status: "Live",
-    desc: "Free military money tools: TSP and deployment savings calculators.",
-    cta: "Open the tools",
+    host: "coming soon",
+    href: "/builds",
+    status: "In development",
+    desc: "Free military money tools: TSP and deployment savings calculators. Coming soon.",
+    cta: "Coming soon",
   },
   {
     name: "Moose Merch",

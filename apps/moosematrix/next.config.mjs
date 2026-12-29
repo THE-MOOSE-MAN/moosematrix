@@ -15,8 +15,7 @@ const nextConfig = {
       { protocol: "https", hostname: "dev-mooseman.moosematrix.com" },
       { protocol: "https", hostname: "moosebrain.moosematrix.com" },
       { protocol: "https", hostname: "dev-moosebrain.moosematrix.com" },
-      { protocol: "https", hostname: "merch.moosematrix.com" },
-      { protocol: "https", hostname: "m2.moosematrix.com" }
+      { protocol: "https", hostname: "merch.moosematrix.com" }
     ],
   },
 };

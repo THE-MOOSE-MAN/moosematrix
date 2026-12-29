@@ -13,7 +13,7 @@ set -euo pipefail
 
 ROOT="${MOOSE_ROOT:-}"          # tests only: install into a fake root
 DEPLOY_USER="${DEPLOY_USER:-moose}"
-DEPLOY_APPS="${DEPLOY_APPS:-moosematrix moosematrix-dev moosebrain-api moose-money-prod mooseman-site-prod}"
+DEPLOY_APPS="${DEPLOY_APPS:-moosematrix moosematrix-dev moosebrain-api mooseman-site-prod}"
 HC_USER=moose-hostcheck
 LIB="$ROOT/usr/local/lib/moose-hostcheck"
 UNITS="$ROOT/etc/systemd/system"

@@ -2,6 +2,10 @@
 
 All notable changes to `@moosematrix/tokens`. Versions follow semver; release tags are `tokens-vX.Y.Z`.
 
+## 0.1.5 — unreleased
+
+- Remove the Moo$e Money main-nav and footer link after `m2.moosematrix.com` went dark on 2026-12-28. The m2 site row stays for the retired origin's own pages.
+
 ## 0.1.4 — unreleased
 
 - Point The Moose Man nav, footer and site-row links at `https://mooseman.dev/` and Moose Mumbles at `https://mooseman.dev/writing.html`. The href allowlist accepts `mooseman.dev`.
