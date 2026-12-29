@@ -1,0 +1,9 @@
+/* Forced dark theme. Loaded as /theme.css when theme=dark. */
+:root {
+  color-scheme: only dark;
+  --page:#11211d;--canvas:#182e27;--soft:#223a32;--rule:#345249;
+  --ink:#f9f5e9;--text:#d1e2d8;--dim:#b1c9bf;--brand:#aae4c8;--accent:#ff9c68;
+}
+.summit img {mix-blend-mode:normal;border-radius:1.5rem;background:white}
+.opening img {filter:invert(1);mix-blend-mode:screen}
+.theme-choice a[href*="set=dark"] {font-weight:700;text-decoration:underline}

@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Main starts with x = 7.
+
+00:00:04.000 --> 00:00:08.000
+Calling double(7) creates a frame. Its local result is 14.
+
+00:00:08.000 --> 00:00:12.000
+The frame is removed. Main receives 14.

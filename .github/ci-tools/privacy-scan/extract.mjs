@@ -103,9 +103,60 @@ export function woff2Data(buf) {
   return out;
 }
 
+function printableStrings(buf) {
+  const out = [];
+  let start = -1;
+  for (let i = 0; i <= buf.length; i++) {
+    const ok = i < buf.length && buf[i] >= 32 && buf[i] < 127;
+    if (ok && start < 0) start = i;
+    if (!ok && start >= 0) {
+      if (i - start >= 4) out.push(buf.subarray(start, i));
+      start = -1;
+    }
+  }
+  return out;
+}
+
+export function jpegMeta(buf) {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) throw new Error("not a JPEG");
+  const out = [];
+  let off = 2;
+  while (off + 4 <= buf.length) {
+    if (buf[off] !== 0xff) throw new Error("bad JPEG marker");
+    const marker = buf[off + 1];
+    if (marker === 0xda || marker === 0xd9) break;
+    const len = buf.readUInt16BE(off + 2);
+    if (len < 2 || off + 2 + len > buf.length) throw new Error("truncated JPEG segment");
+    if (marker === 0xfe || (marker >= 0xe0 && marker <= 0xef)) out.push(buf.subarray(off + 4, off + 2 + len));
+    off += 2 + len;
+  }
+  return out;
+}
+
+export function webpMeta(buf) {
+  if (buf.length < 12 || buf.toString("latin1", 0, 4) !== "RIFF" || buf.toString("latin1", 8, 12) !== "WEBP") {
+    throw new Error("not a WebP");
+  }
+  const out = [];
+  let off = 12;
+  while (off + 8 <= buf.length) {
+    const type = buf.toString("latin1", off, off + 4);
+    const len = buf.readUInt32LE(off + 4);
+    const end = off + 8 + len;
+    if (end > buf.length) throw new Error("truncated WebP chunk");
+    if (type === "EXIF" || type === "XMP " || type === "ICCP") out.push(buf.subarray(off + 8, end));
+    off = end + (len & 1);
+  }
+  out.push(...printableStrings(buf));
+  return out;
+}
+
 export function extract(kind, buf) {
   if (kind === "png") return pngChunks(buf);
   if (kind === "ico") return icoImages(buf);
   if (kind === "woff2") return woff2Data(buf);
+  if (kind === "jpeg") return jpegMeta(buf);
+  if (kind === "webp") return webpMeta(buf);
+  if (kind === "strings") return printableStrings(buf);
   throw new Error(`no extractor ${kind}`);
 }

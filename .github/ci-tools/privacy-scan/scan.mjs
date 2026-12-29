@@ -15,7 +15,7 @@
 // must find them (positive control).
 import { readFileSync, readdirSync, readlinkSync, lstatSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { gunzipSync, brotliDecompressSync } from "node:zlib";
+import { gunzipSync, brotliDecompressSync, inflateRawSync } from "node:zlib";
 import { randomBytes } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
@@ -92,19 +92,59 @@ function scanStrings(strings, state, label, withLines) {
   }
 }
 
-function scanBuffer(path, buf, state, depth = 0) {
+function unzip(buf) {
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= 0 && i >= buf.length - 22 - 65535; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new ScanError("zip without end record");
+  const count = buf.readUInt16LE(eocd + 10);
+  let off = buf.readUInt32LE(eocd + 16);
+  const files = [];
+  for (let n = 0; n < count; n++) {
+    if (off + 46 > buf.length || buf.readUInt32LE(off) !== 0x02014b50) throw new ScanError("bad zip directory");
+    const method = buf.readUInt16LE(off + 10);
+    const comp = buf.readUInt32LE(off + 20);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const local = buf.readUInt32LE(off + 42);
+    const name = buf.toString("utf8", off + 46, off + 46 + nameLen);
+    off += 46 + nameLen + extraLen + commentLen;
+    if (name.endsWith("/")) continue;
+    if (local + 30 > buf.length || buf.readUInt32LE(local) !== 0x04034b50) throw new ScanError("bad zip local header");
+    const localName = buf.readUInt16LE(local + 26);
+    const localExtra = buf.readUInt16LE(local + 28);
+    const start = local + 30 + localName + localExtra;
+    const packed = buf.subarray(start, start + comp);
+    if (packed.length !== comp) throw new ScanError("truncated zip entry");
+    let body;
+    if (method === 0) body = packed;
+    else if (method === 8) body = inflateRawSync(packed);
+    else throw new ScanError(`unsupported zip method ${method}`);
+    files.push({ name, body });
+  }
+  return files;
+}
+
+function scanBuffer(path, buf, state, depth = 0, countBinary = true) {
   state.files++;
   state.bytes += buf.length;
   const label = state.label(path);
   const e = ext(path);
   if (Object.hasOwn(CONTAINERS, e) && depth < 3) {
-    const inner = CONTAINERS[e] === "gzip" ? gunzipSync(buf) : brotliDecompressSync(buf);
     state.files--; // the container is not a file of its own
-    return scanBuffer(path.slice(0, -(e.length + 1)), inner, state, depth + 1);
+    if (CONTAINERS[e] === "zip") {
+      for (const entry of unzip(buf)) scanBuffer(`${path}:${entry.name}`, entry.body, state, depth + 1, false);
+      return;
+    }
+    const inner = CONTAINERS[e] === "gzip" ? gunzipSync(buf) : brotliDecompressSync(buf);
+    return scanBuffer(path.slice(0, -(e.length + 1)), inner, state, depth + 1, countBinary);
   }
-  if (Object.hasOwn(state.profile, e)) {
-    state.census[e] = (state.census[e] || 0) + 1;
-    const parts = EXTRACTORS[e] ? extract(EXTRACTORS[e], buf) : [];
+  if (EXTRACTORS[e]) {
+    if (countBinary && Object.hasOwn(state.profile, e)) state.census[e] = (state.census[e] || 0) + 1;
+    else if (countBinary && !Object.hasOwn(state.profile, e)) throw new ScanError(`unknown binary (.${e}) not in config.mjs`);
+    const parts = extract(EXTRACTORS[e], buf);
     for (const p of parts) scanStrings([p.toString("utf8"), p.toString("latin1"), p.toString("utf16le"), swap16(p).toString("utf16le")], state, label, false);
     return;
   }

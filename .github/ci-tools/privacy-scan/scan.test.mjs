@@ -46,12 +46,20 @@ function png(extra = []) {
   return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), ...extra, chunk("IDAT", idat), chunk("IEND", Buffer.alloc(0))]);
 }
 // A directory whose binaries match the fixed "tree" profile exactly.
-function treeLike({ pngs = BINARY_PROFILES.tree.png, extraPng } = {}) {
+function treeLike({ jpgs = BINARY_PROFILES.tree.jpg } = {}) {
   const d = tmp();
-  for (let i = 0; i < pngs; i++) writeFileSync(join(d, `img${i}.png`), i === 0 && extraPng ? extraPng : png([chunk("tEXt", Buffer.from("Software\0test"))]));
-  const fonts = join(repo, "packages/tokens/fonts");
-  readdirSync(fonts).filter((f) => f.endsWith(".woff2")).forEach((f) => copyFileSync(join(fonts, f), join(d, f)));
-  copyFileSync(join(repo, "apps/moosematrix/public/favicon.ico"), join(d, "favicon.ico"));
+  const assets = join(repo, "site/main/assets");
+  const names = readdirSync(assets);
+  for (const name of names) {
+    if (/\.(jpg|webp|woff|mp4)$/i.test(name)) copyFileSync(join(assets, name), join(d, name));
+  }
+  const apps = join(repo, "site/apps/assets");
+  for (const name of readdirSync(apps)) {
+    if (/\.(jpg|webp|woff|mp4)$/i.test(name)) copyFileSync(join(apps, name), join(d, "apps-" + name));
+  }
+  const current = readdirSync(d).filter((name) => name.endsWith(".jpg"));
+  for (let i = current.length; i < jpgs; i++) writeFileSync(join(d, `extra${i}.jpg`), Buffer.from([0xff, 0xd8, 0xff, 0xd9]));
+  for (const name of current.slice(jpgs)) rmSync(join(d, name));
   writeFileSync(join(d, "readme.md"), "clean text\n");
   return d;
 }
@@ -75,43 +83,40 @@ test("config: the tree profile matches the tracked binaries in this repo", () =>
 test("whole tree with canary terms: clean, every file counted", () => {
   const r = run(["--tree", repo]);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /ico 1\/1, png 6\/6, woff2 4\/4/);
+  assert.match(r.out, /jpg 8\/8/);
+  assert.match(r.out, /webp 7\/7/);
+  assert.match(r.out, /woff 8\/8/);
+  assert.match(r.out, /mp4 2\/2/);
   assert.match(r.out, /positive control ok/);
 });
 
 test("allowlisted binaries are counted and pass when the count matches", () => {
   const r = run(["--dir", treeLike(), "--profile", "tree"]);
   assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /binaries actual\/expected: ico 1\/1, png 6\/6, woff2 4\/4/);
+  assert.match(r.out, /jpg 8\/8/);
 });
 
 test("adding or removing one allowlisted binary without a config change fails", () => {
-  let r = run(["--dir", treeLike({ pngs: 7 }), "--profile", "tree"]);
+  let r = run(["--dir", treeLike({ jpgs: 9 }), "--profile", "tree"]);
   assert.equal(r.code, 2, r.out);
-  assert.match(r.out, /binary count mismatch: \.png actual 7, expected 6/);
-  r = run(["--dir", treeLike({ pngs: 5 }), "--profile", "tree"]);
+  assert.match(r.out, /binary count mismatch: \.jpg actual 9, expected 8/);
+  r = run(["--dir", treeLike({ jpgs: 7 }), "--profile", "tree"]);
   assert.equal(r.code, 2, r.out);
-  assert.match(r.out, /\.png actual 5, expected 6/);
-  const d = treeLike();
-  rmSync(join(d, "favicon.ico"));
-  assert.equal(run(["--dir", d, "--profile", "tree"]).code, 2);
+  assert.match(r.out, /\.jpg actual 7, expected 8/);
 });
 
-test("a PNG with the canary in a tEXt / zTXt / iTXt chunk fails", () => {
-  const forms = [
-    chunk("tEXt", Buffer.from(`Author\0${C}`, "latin1")),
-    chunk("zTXt", Buffer.concat([Buffer.from("Author\0\0"), deflateSync(Buffer.from(C))])),
-    chunk("iTXt", Buffer.concat([Buffer.from("XML:com.adobe.xmp\0\0\0\0\0"), Buffer.from(`<x:xmpmeta><dc:creator>${C}</dc:creator></x:xmpmeta>`)])),
-    chunk("iTXt", Buffer.concat([Buffer.from("Author\0\x01\0en\0\0", "latin1"), deflateSync(Buffer.from(C))])),
-  ];
-  for (const c of forms) {
-    const r = run(["--dir", treeLike({ extraPng: png([c]) }), "--profile", "tree"]);
-    assert.equal(r.code, 1, r.out);
-    assert.match(r.out, /term #1 in img0\.png:0/);
-  }
-  // bytes appended after IEND are scanned too
-  const r = run(["--dir", treeLike({ extraPng: Buffer.concat([png(), Buffer.from(C)]) }), "--profile", "tree"]);
-  assert.equal(r.code, 1);
+test("a JPEG comment containing the canary fails", () => {
+  const d = treeLike();
+  const comment = Buffer.from(C, "latin1");
+  const jpeg = Buffer.concat([
+    Buffer.from([0xff, 0xd8, 0xff, 0xfe, (comment.length + 2) >> 8, (comment.length + 2) & 0xff]),
+    comment,
+    Buffer.from([0xff, 0xd9]),
+  ]);
+  writeFileSync(join(d, "card-summit.jpg"), jpeg);
+  const r = run(["--dir", d, "--profile", "tree"]);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /term #1 in card-summit\.jpg:0/);
 });
 
 test("an unknown binary type fails, and a malformed allowlisted binary fails closed", () => {
@@ -120,11 +125,11 @@ test("an unknown binary type fails, and a malformed allowlisted binary fails clo
   let r = run(["--dir", d, "--profile", "tree"]);
   assert.equal(r.code, 2);
   assert.match(r.out, /term-scan error in blob\.bin/);
-  r = run(["--dir", treeLike({ extraPng: Buffer.from("not a png") }), "--profile", "tree"]);
+  const bad = treeLike();
+  writeFileSync(join(bad, "card-summit.jpg"), Buffer.from("not a jpeg"));
+  r = run(["--dir", bad, "--profile", "tree"]);
   assert.equal(r.code, 2);
-  assert.match(r.out, /term-scan error in img0\.png/);
-  r = run(["--dir", treeLike({ extraPng: png().subarray(0, 30) }), "--profile", "tree"]);
-  assert.equal(r.code, 2);
+  assert.match(r.out, /term-scan error in card-summit\.jpg/);
 });
 
 test("encoded variants are caught", () => {
@@ -208,23 +213,14 @@ test("tarball mode scans every entry", () => {
   assert.match(r.out, /term #1 in package\/b\.css:1/);
 });
 
-test("nav canary fixture: a mooseman-row label with the canary fails the scan of the rendered nav", async () => {
-  const { renderHeader, renderFooter, SITES } = await import("../../../packages/tokens/render.mjs");
-  const nav = JSON.parse(readFileSync(join(repo, "packages/tokens/nav.json"), "utf8"));
-  // the real nav renders clean for every site
-  const clean = tmp();
-  for (const s of SITES) writeFileSync(join(clean, `header-${s}.html`), renderHeader({ site: s }));
-  writeFileSync(join(clean, "footer.html"), renderFooter());
-  writeFileSync(join(clean, "nav.json"), JSON.stringify(nav));
-  assert.equal(run(["--dir", clean, "--profile", "none"]).code, 0);
-  // the fixture fails
-  const bad = structuredClone(nav);
-  bad.siteRows.mooseman.label = `Posts by ${C}`;
+test("a zip member containing the canary fails", () => {
   const d = tmp();
-  writeFileSync(join(d, "header-mooseman.html"), renderHeader({ site: "mooseman", nav: bad }));
-  writeFileSync(join(d, "nav.json"), JSON.stringify(bad));
-  const r = run(["--dir", d, "--profile", "none"]);
-  assert.equal(r.code, 1);
-  assert.match(r.out, /term #1 in header-mooseman\.html:\d+/);
-  assert.match(r.out, /term #1 in nav\.json:1/);
+  writeFileSync(join(d, "inside.html"), `<p>${C}</p>\n`);
+  const zip = join(d, "site.zip");
+  execFileSync("zip", ["-q", zip, "inside.html"], { cwd: d });
+  const scanDir = tmp();
+  copyFileSync(zip, join(scanDir, "site.zip"));
+  const r = run(["--dir", scanDir, "--profile", "none"]);
+  assert.equal(r.code, 1, r.out);
+  assert.match(r.out, /term #1 in site\.zip:inside\.html:1/);
 });

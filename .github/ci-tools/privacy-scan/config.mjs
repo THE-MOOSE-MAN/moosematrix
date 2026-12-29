@@ -1,27 +1,27 @@
-// Fixed scanner config.
+// Fixed scanner config for the static V14 tree.
 //
 // Every scanned file is either decodable text or a binary whose extension is listed here.
-// For each profile the expected COUNT per binary extension is fixed: the scan prints actual vs
-// expected and fails on any difference, so adding or removing a tracked binary needs a reviewed
-// change to this file. A binary whose extension is not listed fails the scan.
-//
-// Note: no CODEOWNERS protection is claimed for this file (CODEOWNERS enforcement is a separate owner OK).
+// Zip archives are unpacked and their contents scanned. For the tree profile the expected
+// COUNT per binary extension is fixed: the scan fails on any difference.
 
 export const BINARY_PROFILES = Object.freeze({
   // `git ls-files` of the whole repo
-  tree: Object.freeze({ png: 6, woff2: 4, ico: 1 }),
-  // `npm pack` of packages/tokens
-  "tokens-tarball": Object.freeze({ woff2: 4 }),
+  tree: Object.freeze({ jpg: 8, webp: 7, woff: 8, mp4: 2 }),
   // build output or fixture directories with no binaries
   none: Object.freeze({}),
 });
 
-// How each allowlisted binary is handled. All three are also run through a metadata extractor;
-// an extractor error fails closed ("term-scan error in <path>").
-//   png   - tEXt / iTXt / zTXt / eXIf chunks
-//   ico   - embedded PNG images (their text chunks); BMP entries carry no metadata
-//   woff2 - the brotli font data stream (name table etc.) and the optional metadata block
-export const EXTRACTORS = Object.freeze({ png: "png", ico: "ico", woff2: "woff2" });
+// Metadata extractors. An extractor error fails closed.
+export const EXTRACTORS = Object.freeze({
+  jpg: "jpeg",
+  jpeg: "jpeg",
+  webp: "webp",
+  woff: "strings",
+  mp4: "strings",
+  png: "png",
+  ico: "ico",
+  woff2: "woff2",
+});
 
-// Compressed containers are decompressed and their content scanned (not counted as binaries).
-export const CONTAINERS = Object.freeze({ gz: "gzip", br: "brotli" });
+// Compressed containers are unpacked and their content scanned (not counted as binaries).
+export const CONTAINERS = Object.freeze({ gz: "gzip", br: "brotli", zip: "zip" });
