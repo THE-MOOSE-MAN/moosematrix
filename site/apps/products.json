@@ -24,7 +24,7 @@
         "tsp-projection",
         "sdp-projection"
       ],
-      "url": "https://apps.moosematrix.com/money.html",
+      "url": "https://apps.moosematrix.com/money/",
       "offers": [
         {
           "type": "free",
@@ -54,7 +54,7 @@
         "trace-example-function-call"
       ],
       "offers": [],
-      "url": "https://apps.moosematrix.com/stack.html",
+      "url": "https://apps.moosematrix.com/stack/",
       "video": {
         "file": "https://apps.moosematrix.com/assets/stack.mp4",
         "poster": "https://apps.moosematrix.com/assets/stack.jpg",
@@ -65,7 +65,7 @@
       "download": {
         "format": "text/html",
         "offline": true,
-        "url": "https://apps.moosematrix.com/downloads/Stack-Visualizer.html",
+        "url": "https://apps.moosematrix.com/downloads/Stack-Visualizer/",
         "version": "preview-2",
         "size_bytes": 564556,
         "sha256": "0f5f3ece3f00dc98d2e8afbd40f1a6e8039f43f2ec2069b36d683e28ebedb8cc",
@@ -88,11 +88,11 @@
         "signed-unsigned-byte"
       ],
       "offers": [],
-      "url": "https://apps.moosematrix.com/byte.html",
+      "url": "https://apps.moosematrix.com/byte/",
       "download": {
         "format": "text/html",
         "offline": true,
-        "url": "https://apps.moosematrix.com/downloads/Byte-Lens.html",
+        "url": "https://apps.moosematrix.com/downloads/Byte-Lens/",
         "version": "preview-2",
         "size_bytes": 350630,
         "sha256": "051fdb42a8c8cbd5c4bf5a4a3e6afde38d74a05938cbf3eefa7ff18cd9c24ed9",
@@ -118,8 +118,8 @@
         "shared-collections"
       ],
       "offers": [],
-      "url": "https://apps.moosematrix.com/developers.html"
+      "url": "https://apps.moosematrix.com/developers/"
     }
   ],
-  "documentation": "https://apps.moosematrix.com/developers.html"
+  "documentation": "https://apps.moosematrix.com/developers/"
 }
