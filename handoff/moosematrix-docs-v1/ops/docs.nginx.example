@@ -1,0 +1,26 @@
+# Merge into a dedicated HTTPS server for docs.moosematrix.com ONLY at launch.
+# Keep the current 403/noindex vhost intact pending approval.
+# Use a fresh release directory, read-only to the server. Load mime.types at http level.
+root /srv/moose-docs/current/public;
+index index.html;
+autoindex off;
+server_tokens off;
+
+# Preserve existing TLS and HSTS policy. Reconcile all inherited add_header directives.
+add_header Content-Security-Policy "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" always;
+add_header Referrer-Policy "no-referrer" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+add_header Cache-Control "no-cache" always;
+
+# Only GET and HEAD. Keep any existing ACME challenge handling separate.
+if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+# Only redirect an explicit browser request, never an internal index lookup.
+if ($request_uri ~ "^(/[a-z0-9/-]*)index[.]html(?:[?]|$)") {
+    return 308 https://docs.moosematrix.com$1$is_args$args;
+}
+error_page 404 /404.html;
+location = /404.html { internal; }
+location ~ (^|/)[.] { return 404; }
+location / { try_files $uri $uri/ =404; }

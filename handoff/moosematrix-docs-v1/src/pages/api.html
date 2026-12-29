@@ -1,0 +1,10 @@
+<h1>API reference</h1>
+<p class="lead">Explore read-only JSON snapshots by dataset.</p>
+{{api-list}}
+<h2>Before your first request</h2>
+<p class="note">{{i:info}}<span>The API is in preview. Requests are examples for launch. You can open the sample JSON on each page without API access.</span></p>
+<div class="reading">
+  <p>The base URL is <code>https://api.moosematrix.com</code>. Start at <code>/v1/</code> to find each dataset’s path, schema and update schedule.</p>
+  <p>Keep the latest successful response and check its <code>generated</code> time. Reuse cached data until it expires. When the server provides an <code>ETag</code>, send it back in <code>If-None-Match</code> to check for changes.</p>
+</div>
+<nav class="jump" aria-label="Resources"><a href="/api/openapi/">OpenAPI</a><a href="/api/errors/">Request errors and limits</a><a href="/api/attribution/">Source licenses</a></nav>

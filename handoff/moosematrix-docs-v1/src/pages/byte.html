@@ -1,0 +1,23 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/apps/">App guides</a><span>/</span>Byte Lens</nav>
+<h1>Byte Lens</h1>
+<p class="lead">Read the same eight bits as two different numbers.</p>
+<div class="reading">
+  <h2>Flip the high bit</h2>
+  <p>In <a href="https://apps.moosematrix.com/byte.html">Byte Lens {{i:out}}</a>, choose <strong>Reset</strong>. The bits labeled 64 and 1 are on. Both readings start at 65.</p>
+  <p>Switch on the leftmost bit, labeled 128. Leave the other seven bits alone.</p>
+  <table>
+    <caption>Two interpretations of the same byte</caption>
+    <thead><tr><th scope="col">Bits</th><th scope="col">Unsigned</th><th scope="col">Signed</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>01000001</code></th><td>65</td><td>65</td></tr>
+      <tr><th scope="row"><code>11000001</code></th><td>193</td><td>−63</td></tr>
+    </tbody>
+  </table>
+  <h2>Why the sign changes</h2>
+  <p>The high bit contributes 128 to an unsigned byte and −128 to an eight-bit two’s complement number. The other bits still contribute 65.</p>
+  <details class="extra">
+    <summary>What if only the high bit is on?</summary>
+    <p><code>10000000</code> means 128 unsigned or −128 signed. Switch off every bit to get zero in both readings.</p>
+  </details>
+</div>
+<nav class="pager" aria-label="Continue reading"><a href="/apps/">{{i:back}}App guides</a><a href="/apps/moose-money/">Moose Money{{i:arrow}}</a></nav>

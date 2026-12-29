@@ -1,0 +1,36 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/api/">API reference</a><span>/</span>Hacker News topics</nav>
+<h1>Hacker News topics</h1>
+<p class="lead">Browse weekly topic counts and discussion metadata.</p>
+<div class="method"><b>GET</b><code>/v1/hn_topics.json</code></div>
+<div class="reference">
+  <section class="start">
+    <h2>Read the weekly summary</h2>
+    <p>API preview. Open the <a href="/examples/hn-topics.json">sample JSON</a>. Compare each snapshot’s generation time and reporting week.</p>
+  </section>
+  <div class="terminal">
+    <h3>Request <span>cURL</span></h3>
+    <pre tabindex="0" aria-label="Example cURL command"><code><em>curl</em> https://api.moosematrix.com/<wbr>v1/<wbr>hn_topics.json</code></pre>
+    <h3>Example response <span>JSON</span></h3>
+    <pre tabindex="0" aria-label="Illustrative JSON excerpt"><code>{
+  <b>"schema"</b>: <i>"hn-topics/v1"</i>,
+  <b>"week_start"</b>: <i>"2026-11-30"</i>,
+  <b>"topics"</b>: [],
+  <b>"discussions"</b>: []
+}</code></pre>
+  </div>
+  <div class="fields">
+    <h2>Response fields</h2>
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Type</th></tr></thead>
+      <tbody><tr><th scope="row"><code>schema</code></th><td>string</td></tr><tr><th scope="row"><code>week_start</code></th><td>string</td></tr><tr><th scope="row"><code>topics</code></th><td>array</td></tr><tr><th scope="row"><code>discussions</code></th><td>array</td></tr></tbody>
+    </table>
+    <a class="inline" href="/api/errors/">Handle request errors {{i:arrow}}</a>
+  </div>
+</div>
+<details class="extra">
+  <summary>Understand counts and discussion links</summary>
+  <p>Each topic groups <code>stories</code> and <code>points_total</code>. These counts are <strong>Moose Matrix-derived</strong>. Coverage reflects the selected discussions in the snapshot.</p>
+  <p>Each discussion includes its ID, date, score, comment count and a link to the discussion. Follow the source link to read it. An empty array indicates no published records in the group.</p>
+</details>
+{{hn-credit}}
+<nav class="pager" aria-label="Continue reading"><a href="/api/">{{i:back}}API reference</a><a href="/api/attribution/">Sources and attribution{{i:arrow}}</a></nav>

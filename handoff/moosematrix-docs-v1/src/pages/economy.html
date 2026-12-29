@@ -1,0 +1,36 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/api/">API reference</a><span>/</span>Economy</nav>
+<h1>Economy</h1>
+<p class="lead">Read economic time series and identify revised observations.</p>
+<div class="method"><b>GET</b><code>/v1/economy.json</code></div>
+<div class="reference">
+  <section class="start">
+    <h2>Read a series</h2>
+    <p>API preview. Start with the <a href="/examples/economy.json">sample JSON</a>. The monthly snapshot groups observations by source and series.</p>
+  </section>
+  <div class="terminal">
+    <h3>Request <span>cURL</span></h3>
+    <pre tabindex="0" aria-label="Example cURL command"><code><em>curl</em> https://api.moosematrix.com/<wbr>v1/<wbr>economy.json</code></pre>
+    <h3>Example response <span>JSON</span></h3>
+    <pre tabindex="0" aria-label="Illustrative JSON excerpt"><code>{
+  <b>"schema_version"</b>: <strong>1</strong>,
+  <b>"dataset"</b>: <i>"economy"</i>,
+  <b>"release_tier"</b>: <i>"monthly"</i>,
+  <b>"series"</b>: []
+}</code></pre>
+  </div>
+  <div class="fields">
+    <h2>Response fields</h2>
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Type</th></tr></thead>
+      <tbody><tr><th scope="row"><code>schema_version</code></th><td>integer</td></tr><tr><th scope="row"><code>dataset</code></th><td>string</td></tr><tr><th scope="row"><code>release_tier</code></th><td>string</td></tr><tr><th scope="row"><code>series</code></th><td>array</td></tr></tbody>
+    </table>
+    <a class="inline" href="/api/errors/">Handle request errors {{i:arrow}}</a>
+  </div>
+</div>
+<details class="extra">
+  <summary>Check units, dates and revisions</summary>
+  <p>Match <code>source</code> and <code>series_id</code>. Check <code>units</code> and <code>seasonal_adj</code> before comparing observations. The observation’s <code>period</code> describes what it measures. The series’ <code>as_of</code> records the retrieval date.</p>
+  <p>Keep missing values distinct from zero. Look for a new <code>vintage_no</code> or a changed <code>revision_flag</code> when a source revises an earlier period. Label calculated values <strong>Moose Matrix-derived</strong>.</p>
+</details>
+{{agency}}
+<nav class="pager" aria-label="Continue reading"><a href="/api/">{{i:back}}API reference</a><a href="/api/attribution/">Sources and attribution{{i:arrow}}</a></nav>

@@ -1,0 +1,13 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/api/">API reference</a><span>/</span>OpenAPI</nav>
+<h1>OpenAPI</h1>
+<p class="lead">Locate the machine-readable description of the data API.</p>
+<div class="method"><b>GET</b><code>/v1/openapi.json</code></div>
+<div class="reading">
+  <p class="note">{{i:info}}<span>API access is in preview. You can read the local <a href="/catalog.json">documentation catalog</a> without contacting the API.</span></p>
+  <h2>Read the description</h2>
+  <p>After launch, request the OpenAPI document and check the <code>servers</code> and <code>paths</code> entries for supported operations. Use the current document to confirm the path for each dataset.</p>
+  <div class="terminal"><h3>Request <span>cURL</span></h3><pre tabindex="0" aria-label="Example cURL command"><code><em>curl</em> https://api.moosematrix.com/<wbr>v1/<wbr>openapi.json</code></pre></div>
+  <h2>For agents</h2>
+  <p>Start with <a href="/llms.txt">the text index</a> for guide links or <a href="/catalog.json">the JSON catalog</a> for titles and canonical URLs. The sample files illustrate response shapes. They contain no current observations.</p>
+</div>
+<nav class="pager" aria-label="Continue reading"><a href="/api/">{{i:back}}API reference</a><a href="/api/errors/">Request errors{{i:arrow}}</a></nav>

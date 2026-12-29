@@ -1,0 +1,15 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/api/">API reference</a><span>/</span>Request errors</nav>
+<h1>Handle request errors</h1>
+<p class="lead">Check the HTTP status code before you retry.</p>
+<table class="errors">
+  <thead><tr><th scope="col">Status</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><code>403</code></th><td>Access restricted</td><td>The preview is closed. Use the sample JSON in each guide.</td></tr>
+    <tr><th scope="row"><code>404</code></th><td>Not found</td><td>Check the path in the dataset index. A dataset may be unpublished.</td></tr>
+    <tr><th scope="row"><code>405</code></th><td>Method not allowed</td><td>Use <code>GET</code> to request the file.</td></tr>
+    <tr><th scope="row"><code>429</code></th><td>Too many requests</td><td>Pause requests. Follow <code>Retry-After</code> if present. Otherwise increase the delay between attempts.</td></tr>
+  </tbody>
+</table>
+<p class="note">{{i:info}}<span><strong>Empty results?</strong> A successful response can contain an empty list. No records are available for that group in the snapshot.</span></p>
+<details class="extra"><summary>What if the data is stale?</summary><p>Keep the last successful snapshot and show its generation time with the time zone. Flag outdated data and avoid treating missing observations as zero.</p></details>
+<nav class="pager" aria-label="Continue reading"><a href="/api/advisories/">{{i:back}}Advisories</a><a href="/">Overview{{i:arrow}}</a></nav>

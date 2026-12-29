@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://docs.moosematrix.com/</loc></url>
+  <url><loc>https://docs.moosematrix.com/topics/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/stack-visualizer/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/stack-visualizer/inspect/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/stack-visualizer/return/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/byte-lens/</loc></url>
+  <url><loc>https://docs.moosematrix.com/apps/moose-money/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/advisories/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/economy/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/hn-topics/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/errors/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/attribution/</loc></url>
+  <url><loc>https://docs.moosematrix.com/api/openapi/</loc></url>
+</urlset>

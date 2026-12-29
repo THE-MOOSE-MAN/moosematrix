@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>{{title}} · Moose Matrix Docs</title>
+  <meta name="description" content="{{description}}">
+  {{canonical}}
+  <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <link rel="alternate" type="application/json" title="Documentation catalog" href="/catalog.json">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+{{icons}}
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32">Moose Matrix <span aria-hidden="true">/</span><b>Docs</b></a>
+    <button type="button" class="find invoke" popovertarget="finder" aria-label="Find a topic">{{i:search}}<span>Find a topic</span>{{i:next}}</button>
+    <a class="find fallback" href="/topics/" aria-label="Find a topic">{{i:search}}<span>Find a topic</span>{{i:next}}</a>
+    <nav class="external" aria-label="Other sites">
+      <a href="https://github.com/THE-MOOSE-MAN">GitHub {{i:out}}</a>
+      <a href="https://moosematrix.com/">Main site {{i:out}}</a>
+    </nav>
+    <details class="mobile">
+      <summary aria-label="Documentation menu">{{i:menu}}{{i:close}}</summary>
+      <div class="drawer">
+        {{nav}}
+        <a class="all" href="/topics/">{{i:book}}All topics</a>
+        <div class="sites"><a href="https://github.com/THE-MOOSE-MAN">GitHub {{i:out}}</a><a href="https://moosematrix.com/">Main site {{i:out}}</a></div>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="shell">
+  <aside class="rail">
+    {{nav}}
+  </aside>
+  <main tabindex="-1" id="content">
+    {{body}}
+  </main>
+</div>
+<div popover="auto" id="finder" role="dialog" aria-labelledby="find-title">
+  <div class="find-head">{{i:search}}<h2 id="find-title">Find a topic</h2><button type="button" popovertarget="finder" popovertargetaction="hide" aria-label="Close topic finder">{{i:close}}</button></div>
+  <div class="suggestions">
+    <h3>App guides</h3>
+    <a href="/apps/stack-visualizer/">{{i:stack}}Trace a function call{{i:next}}</a>
+    <a href="/apps/byte-lens/">{{i:byte}}Compare signed and unsigned bytes{{i:next}}</a>
+    <a href="/apps/moose-money/">{{i:money}}Compare savings scenarios{{i:next}}</a>
+    <h3>API reference</h3>
+    <a href="/api/advisories/">{{i:terminal}}Make your first request{{i:next}}</a>
+    <a href="/api/advisories/#response">{{i:code}}Read the JSON response{{i:next}}</a>
+    <a href="/api/errors/">{{i:warn}}Handle request errors{{i:next}}</a>
+  </div>
+  <a class="find-all" href="/topics/">Browse all topics {{i:arrow}}</a>
+</div>
+</body>
+</html>
