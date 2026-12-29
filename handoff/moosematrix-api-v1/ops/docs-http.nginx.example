@@ -1,0 +1,23 @@
+# http context. The V14 mm-theme-maps.conf must be loaded once, before these
+# maps. Reuse its fixed file choices and the existing shared theme cookie.
+map $status $mm_docs_allow {
+    default "";
+    405 "GET, HEAD";
+}
+map $arg_to $mm_docs_return_path {
+    default /;
+    ~^/(?:[a-z0-9-]+/)*$ $arg_to;
+}
+map "$uri:$status" $mm_docs_cookie {
+    default "";
+    "/theme:303" $mm_theme_cookie_shared;
+}
+map $uri $mm_docs_cache {
+    default "no-cache";
+    /theme "private, no-store";
+    /theme.css "private, no-store";
+}
+map $uri $mm_docs_vary {
+    default "";
+    /theme.css "Cookie";
+}

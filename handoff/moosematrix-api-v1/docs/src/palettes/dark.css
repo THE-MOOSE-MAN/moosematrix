@@ -1,0 +1,19 @@
+:root {
+  color-scheme: only dark;
+  --page: #0c1424;
+  --ink: #f1f5ff;
+  --text: #c0cde3;
+  --link: #94b9ff;
+  --soft: #1d3359;
+  --line: #283951;
+  --edge: #3b506d;
+  --raised: #142137;
+  --inline: #1a2a43;
+  --code-ink: #d6e4ff;
+  --focus: #adcaff;
+  --positive: #91e3bf;
+  --positive-bg: #123c33;
+  --artwork: invert(1) hue-rotate(180deg);
+  --logo-edge: #526786;
+  --panel-edge: #344865;
+}

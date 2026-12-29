@@ -25,16 +25,17 @@ function render(s,    t,part,n) {
 BEGIN {
     root="https://docs.moosematrix.com"
     layout=readfile("src/layout.html")
+    variables["choice"]=readfile(mode=="preview"?"src/chooser.html":"src/shared.html")
     while ((getline < "src/modes.txt") > 0) {
         if (NF != 3 || $1 !~ /^[a-z-]+$/) fail("Invalid entry in modes.txt")
-        variables[$1] = (mode=="preview" ? $2 : $3)
+        variables[$1] = (mode!="release" ? $2 : $3)
     }
     close("src/modes.txt")
     variables["hn-schedule"]=(hn=="yes" ? "Weekly" : "Unavailable")
     if (hn=="no") variables["topics-start"]="No topic data is published in this release. The example below shows the format."
-    xml="public/sitemap.xml"
-    json="public/catalog.json"
-    md="public/llms.txt"
+    xml=out "/sitemap.xml"
+    json=out "/catalog.json"
+    md=out "/llms.txt"
     print "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">" > xml
     print "{\"version\":1,\"pages\":[" > json
     print "# Moose Matrix Docs\n\n> App guides and public data API documentation. API examples are illustrative.\n\n## Pages\n" > md
@@ -43,7 +44,8 @@ BEGIN {
     key=$1; url=$2; title=$3; desc=$4; section=$5
     if (NF != 5 || url !~ /^\/[a-z0-9\/-]*$/ && url!="/404.html" || url in seen || title desc ~ /["\\<>\&]/) fail("Invalid route " NR)
     seen[url]=1
-    dest="public" url
+    variables["return"]=(key=="404"?"/":url)
+    dest=out url
     if(key!="404"){
         if(system("mkdir -p " dest)) fail("Cannot create " dest)
         dest=dest "index.html"
@@ -53,7 +55,7 @@ BEGIN {
         sep=",\n"
         print "- [" title "](" root url ") — " desc > md
     } else variables["canonical"]="<meta name=\"robots\" content=\"noindex\">"
-    if(mode=="preview" && key!="404") variables["canonical"]=variables["canonical"] "\n  <meta name=\"robots\" content=\"noindex\">"
+    if(mode!="release" && key!="404") variables["canonical"]=variables["canonical"] "\n  <meta name=\"robots\" content=\"noindex\">"
     body=readfile("src/pages/" key ".html")
     if(section=="call") {variables["step"]=body; body=readfile("src/stack.html")}
     variables["title"]=title
@@ -70,7 +72,7 @@ BEGIN {
         if(!sub(/^.*aria-label="Illustrative JSON excerpt"[^>]*><code>/,"",snippet)) fail("Missing example " key)
         sub(/<\/code><\/pre>.*/,"",snippet)
         gsub(/<[^>]+>/,"",snippet)
-        sample="public/examples/" (key=="hn"?"hn-topics":key) ".json"
+        sample=out "/examples/" (key=="hn"?"hn-topics":key) ".json"
         print snippet > sample
         close(sample)
     }
@@ -79,9 +81,12 @@ END {
     print "</urlset>" > xml
     print "\n]}" > json
     print "\n## API discovery\n" > md
-    prefix=mode=="preview" ? root "/examples/v1/" : "https://api.moosematrix.com/v1/"
-    if(mode=="preview") print "Example responses only. The data service is closed.\n" > md
+    prefix=mode!="release" ? root "/examples/v1/" : "https://api.moosematrix.com/v1/"
+    if(mode!="release") print "Example responses only. The data service is closed.\n" > md
     print "- [Dataset index](" prefix variables["index-file"] ")" > md
     print "- [OpenAPI](" prefix "openapi.json)" > md
     print "- [Attribution](" prefix "attribution.json)" > md
+    print "- [Snapshot status](" prefix "status.json)" > md
+    print "- [Economy changelog](" prefix "changelog.json)" > md
+    print "- [Release history](" prefix "releases.json)" > md
 }

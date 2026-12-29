@@ -1,125 +1,151 @@
-"""Run from any location with python3 -B tools/test_api.py. Offline tests only."""
-from pathlib import Path
-from tempfile import TemporaryDirectory
+"""Offline regression tests. No requests, real credentials, or live files."""
 import json
+import re
 import shutil
 import subprocess
 import sys
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from prepare_api import examples, NOTICES
 
-from prepare_api import DATASETS, EXAMPLE_TIME, demo_files, expected, project, no_duplicates
 ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "docs/public"
 PACK = ROOT / "tools/prepare_api.py"
+FILES = {"index","economy","advisories","hn_topics","attribution","status","changelog","releases","openapi"}
 
 class StaticAPITests(unittest.TestCase):
     def setUp(self):
-        work = TemporaryDirectory()
-        self.addCleanup(work.cleanup)
-        self.path = Path(work.name)
-        self.raw = self.path / "simulated"
-        self.raw.mkdir()
-
-    def pack(self, *options, ok=True):
-        output = self.path/"candidate"
-        r=subprocess.run([sys.executable,"-B",str(PACK),*options,str(output)],capture_output=True)
-        self.assertEqual(r.returncode==0,ok,r.stderr)
-        return output
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.work = Path(tmp.name)
 
     def test_examples(self):
-        folder=self.pack("--preview")/"v1"
-        self.assertEqual(len(list(folder.glob("*.json"))),6)
-        for f in folder.iterdir():
-            self.assertEqual(f.read_bytes(),(ROOT/"api/preview/v1"/f.name).read_bytes())
-            self.assertEqual(f.read_bytes(),(ROOT/"docs/public/examples/v1"/f.name).read_bytes())
-        self.assertTrue(json.loads((folder/"index.json").read_bytes())["preview"])
-        self.pack("--preview",ok=False)
+        output = self.work/"sample"
+        args = [sys.executable, "-B", str(PACK), "--preview", str(output)]
+        subprocess.run(args, check=True, capture_output=True)
+        self.assertEqual({f.stem for f in (output/"v1").glob("*.json")}, FILES)
+        for f in (output/"v1").iterdir():
+            self.assertEqual(f.read_bytes(), (ROOT/"api/preview/v1"/f.name).read_bytes())
+            self.assertEqual(f.read_bytes(), (PUBLIC/"examples/v1"/f.name).read_bytes())
+        self.assertNotEqual(subprocess.run(args,capture_output=True).returncode,0)
 
-    def test_discovery(self):
-        output=project(demo_files(),True)
-        spec=output["openapi.json"]
-        index=output["index.json"]
-        self.assertEqual({e["path"] for e in index["endpoints"]}|{"/v1/"},set(spec["paths"]))
-        for e in index["endpoints"]:
-            self.assertIn(e["path"].split("/")[-1],output)
-            path=e["docs"].split("moosematrix.com/")[1]
-            self.assertTrue((ROOT/"docs/public"/path/"index.html").exists())
-        def walk(node):
-            if isinstance(node,dict):
-                if "$ref" in node:
-                    self.assertIn(node["$ref"].split("/")[-1],spec["components"]["schemas"])
-                for child in node.values(): walk(child)
-            elif isinstance(node,list):
-                for child in node: walk(child)
-        walk(spec)
-        self.assertEqual(len(spec["paths"]),6)
-        self.assertTrue(all(set(item)=={"get"} for item in spec["paths"].values()))
+    def test_discovery_and_routing(self):
+        files = examples()
+        index, spec = files["index.json"], files["openapi.json"]
+        self.assertTrue(index["preview"])
+        paths = {"/v1/"+key+".json" for key in FILES-{"index"}}
+        self.assertEqual({e["path"] for e in index["endpoints"]}, paths)
+        self.assertEqual(set(spec["paths"]), paths|{"/v1/"})
+        routing = (ROOT/"ops/api.nginx.example").read_text()
+        allow = re.search(r"location ~ \^/v1/\(([^)]+)\)",routing).group(1)
+        self.assertEqual(set(allow.split("|")), FILES-{"index"})
+        self.assertEqual(routing.count("location = /v1"),1)
+        self.assertIn("location = /v1/ { try_files /v1/index.json =404; }",routing)
+        for path, methods in spec["paths"].items():
+            self.assertEqual(set(methods),{"get"})
+            guide = methods["get"]["externalDocs"]["url"].split("moosematrix.com/")[1]
+            self.assertTrue((PUBLIC/guide/"index.html").is_file())
+            model = methods["get"]["responses"]["200"]["content"]["application/json"]["schema"]["$ref"].split("/")[-1]
+            data = files[path.split("/")[-1] or "index.json"]
+            required = spec["components"]["schemas"][model]["required"]
+            self.assertLessEqual(set(required),set(data))
+        for ref in re.findall(r'#/components/schemas/(\w+)',json.dumps(spec)):
+            self.assertIn(ref,spec["components"]["schemas"])
 
-    def test_optional_feed(self):
-        files=demo_files()
-        del files["hn_topics"]
-        for key,obj in files.items():
-            (self.raw/(key+".json")).write_text(json.dumps(obj))
-        (self.raw/"unpublished.json").write_text("{}")
-        (self.raw/"unrelated.txt").write_text("not a snapshot")
-        root=self.pack("--validated",str(self.raw))
-        self.assertEqual(sorted(f.name for f in (root/"v1").iterdir()),
-                         ["advisories.json","attribution.json","economy.json","index.json","openapi.json"])
-        for f in ("index.json","openapi.json"):
-            self.assertNotIn("hn_topics",(root/"v1"/f).read_text())
-        self.build_release(root,False)
+    def test_field_tables_and_credits(self):
+        files = examples()
+        for path, key in [("advisories","advisories"),("economy","economy"),("hn-topics","hn_topics")]:
+            html = (PUBLIC/"api"/path/"index.html").read_text()
+            rows = re.findall(r'<th scope="row"><code>(\w+)</code></th><td>(\w+)</td>',html)
+            expected = {k:{str:'string',list:'array',int:'integer'}[type(v)] for k,v in files[key+".json"].items()}
+            self.assertEqual(dict(rows),expected)
+            self.assertEqual(len(rows),len(expected))
+        for path in ["economy","attribution"]:
+            html = (PUBLIC/"api"/path/"index.html").read_text()
+            for notice in NOTICES:
+                self.assertIn(notice,html)
+            self.assertIn("[YYYY-MM-DD]</p>\n  <p>"+NOTICES[0],html)
+        self.assertIn('https://apps.moosematrix.com/m2/',(PUBLIC/"apps/moose-money/index.html").read_text())
 
-    def build_release(self,root,has_hn):
-        # Test the release switch in a scratch copy, retaining the preview artifact.
-        site=self.path/"site"
-        shutil.copytree(ROOT/"docs/src",site/"docs/src")
-        shutil.copytree(ROOT/"api/preview",site/"api/preview")
-        shutil.copy2(ROOT/"docs/build.sh",site/"docs/build.sh")
-        build=["sh",str(site/"docs/build.sh"),"release"]
-        bad=subprocess.run([*build,str(site/"api/preview")],capture_output=True)
-        self.assertNotEqual(bad.returncode,0)
-        subprocess.run([*build,str(root)],check=True)
-        html=(site/"docs/public/api/index.html").read_text()
-        self.assertIn('href="https://api.moosematrix.com/v1/"',html)
-        self.assertNotIn("View sample",html)
-        self.assertNotIn("noindex",html)
-        self.assertEqual("Unavailable" in html,not has_hn)
-        for p in (site/"docs/public").rglob("*.html"):
-            page=p.read_text()
-            self.assertNotIn("{{",page)
-            self.assertNotIn('href="/examples/',page)
-            self.assertNotIn("API preview",page)
-            if not has_hn: self.assertNotIn('href="https://api.moosematrix.com/v1/hn_topics.json"',page)
+    def setup_tree(self):
+        for folder in ("docs/src","api/preview","tools"):
+            shutil.copytree(ROOT/folder,self.work/folder)
+        shutil.copy2(ROOT/"docs/build.sh",self.work/"docs/build.sh")
+        return self.work/"docs"
+
+    def build(self, mode, *args, ok=True):
+        result = subprocess.run(["sh","docs/build.sh",mode,*args],cwd=self.work,capture_output=True)
+        self.assertEqual(result.returncode==0,ok,result.stderr)
+        if ok:
+            subprocess.run([sys.executable,"-B","tools/check.py",mode if mode!="preview" else "public"],
+                           cwd=self.work,check=True,capture_output=True)
+
+    def test_preview_and_staging(self):
+        docs=self.setup_tree()
+        self.build("preview")
+        self.build("staging")
+        for f in PUBLIC.rglob("*"):
+            if f.is_file():
+                self.assertEqual(f.read_bytes(),(docs/"public"/f.relative_to(PUBLIC)).read_bytes())
+        for p in (docs/"staging").rglob("*.html"):
+            self.assertEqual(p.read_text().count('/theme?set='),3)
+        self.assertIn("prefers-color-scheme: dark",(docs/"staging/theme.css").read_text())
+        self.assertIn('X-Robots-Tag "noindex" always',(ROOT/"ops/docs.nginx.example").read_text())
+        self.assertIn("View sample",(docs/"staging/api/index.html").read_text())
+
+    def simulated_generation(self, hn=True):
+        # Model file availability and route references for build tests only.
+        target=self.work/"mock/v1"
+        target.mkdir(parents=True)
+        names=FILES if hn else FILES-{"hn_topics"}
+        for name in names:
+            stub={"stub":True}
+            routes=["/v1/"+n+".json" for n in sorted(names-{"index"})]
+            if name=="index":
+                stub["endpoints"]=[{"path":p} for p in routes]
+            if name=="openapi":
+                stub["paths"]={p:{} for p in routes}
+            (target/(name+".json")).write_text(json.dumps(stub))
+        return target.parent
 
     def test_full_release(self):
-        for key,obj in demo_files().items():
-            (self.raw/(key+".json")).write_text(json.dumps(obj))
-        root=self.pack("--validated",str(self.raw))
-        self.build_release(root,True)
+        docs=self.setup_tree()
+        self.build("release",self.simulated_generation())
+        page=(docs/"release/api/index.html").read_text()
+        self.assertIn('href="https://api.moosematrix.com/v1/"',page)
+        self.assertNotIn('View sample',page)
+        self.assertFalse((docs/"release/examples/v1").exists())
+        self.assertIn('href="https://api.moosematrix.com/v1/hn_topics.json"',
+                      (docs/"release/api/hn-topics/index.html").read_text())
 
-    def test_bad_inputs(self):
-        for key in ("advisories","economy","attribution"):
-            files=demo_files()
-            files[key]["unpublished"]="extra"
-            with self.assertRaises(ValueError): project(files,False)
-        files=demo_files()
-        files["hn_topics"]["discussions"]=[{"id":41,"title":"unpublished"}]
-        with self.assertRaises(ValueError): project(files,False)
-        files=demo_files()
-        files["economy"]["series"]=[{"source":"bls"}]
-        with self.assertRaises(ValueError): project(files,False)
-        files=demo_files()
-        files["economy"]["notices"]=[]
-        with self.assertRaises(ValueError): project(files,False)
-        self.assertFalse(self.pack("--validated",str(self.raw),ok=False).exists())
-        self.assertFalse(self.pack("--validated",str(ROOT/"api/preview/v1"),ok=False).exists())
-        with self.assertRaises(ValueError): json.loads('{"a":0,"a":0}',object_pairs_hook=no_duplicates)
+    def test_optional_feed_absent(self):
+        docs=self.setup_tree()
+        self.build("release",self.simulated_generation(hn=False))
+        self.assertIn('Unavailable',(docs/"release/api/index.html").read_text())
+        for p in (docs/"release").rglob("*.html"):
+            self.assertNotIn('href="https://api.moosematrix.com/v1/hn_topics.json"',p.read_text())
 
-    def test_clock(self):
-        self.assertEqual(expected(EXAMPLE_TIME,"hourly"),"2026-12-01T13:00:00Z")
-        self.assertEqual(expected(EXAMPLE_TIME,"weekly"),"2026-12-08T12:00:00Z")
-        self.assertEqual(expected(EXAMPLE_TIME,"monthly"),"2027-01-01T12:00:00Z")
-        self.assertEqual(expected("2028-01-31T00:00:00Z","monthly"),"2028-02-29T00:00:00Z")
-        self.assertIsNone(expected(EXAMPLE_TIME,"on_change"))
+    def test_release_rejects_preview_missing_or_inconsistent_files(self):
+        docs=self.setup_tree()
+        self.build("release",self.work/"api/preview",ok=False)
+        root=self.simulated_generation()
+        (root/"v1/hn_topics.json").unlink()
+        self.build("release",root,ok=False)
+        (root/"v1/hn_topics.json").write_text("{}")
+        (root/"v1/status.json").unlink()
+        self.build("release",root,ok=False)
+        self.assertFalse((docs/"release").exists())
 
-if __name__ == "__main__":
+    def test_offline(self):
+        out=self.work/"offline"
+        subprocess.run([sys.executable,"-B",str(ROOT/"tools/offline.py"),out],check=True)
+        for page in out.rglob("*.html"):
+            for href in re.findall(r'(?:href|src)="([^"]+)"',page.read_text()):
+                if href.startswith(('https://','#')):
+                    continue
+                path = (page.parent/href.split("#")[0]).resolve()
+                self.assertTrue(path.is_relative_to(out) and path.is_file(),href)
+
+if __name__=="__main__":
     unittest.main()

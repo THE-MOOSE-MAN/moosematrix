@@ -3,51 +3,47 @@
   "generated": "2026-12-01T12:00:00Z",
   "preview": true,
   "docs": "https://docs.moosematrix.com/api/",
-  "attribution_url": "/v1/attribution.json",
+  "attribution_url": "https://docs.moosematrix.com/api/attribution/",
   "endpoints": [
     {
       "path": "/v1/advisories.json",
       "schema": "advisories/v1",
-      "description": "Curated OSV counts and recent CISA KEV entries.",
-      "docs": "https://docs.moosematrix.com/api/advisories/",
-      "cadence": "hourly",
-      "generated": "2026-12-01T12:00:00Z",
-      "expected_next": "2026-12-01T13:00:00Z"
+      "cadence": "hourly"
     },
     {
       "path": "/v1/economy.json",
       "schema": "economy/v1",
-      "description": "Economic series and revised observations.",
-      "docs": "https://docs.moosematrix.com/api/economy/",
-      "cadence": "monthly",
-      "generated": "2026-12-01T12:00:00Z",
-      "expected_next": "2027-01-01T12:00:00Z"
+      "cadence": "monthly"
     },
     {
       "path": "/v1/hn_topics.json",
       "schema": "hn-topics/v1",
-      "description": "Hacker News topic counts and discussion metadata.",
-      "docs": "https://docs.moosematrix.com/api/hn-topics/",
-      "cadence": "weekly",
-      "generated": "2026-12-01T12:00:00Z",
-      "expected_next": "2026-12-08T12:00:00Z"
+      "cadence": "weekly"
     },
     {
       "path": "/v1/attribution.json",
       "schema": "attribution/v1",
-      "description": "Source credits, license terms and retrieval dates.",
-      "docs": "https://docs.moosematrix.com/api/attribution/",
-      "cadence": "on_change",
-      "generated": "2026-12-01T12:00:00Z",
-      "expected_next": null
+      "cadence": "on_change"
+    },
+    {
+      "path": "/v1/status.json",
+      "schema": "status/v1",
+      "cadence": "hourly"
+    },
+    {
+      "path": "/v1/changelog.json",
+      "schema": "changelog/v1",
+      "cadence": "on_change"
+    },
+    {
+      "path": "/v1/releases.json",
+      "schema": "releases/v1",
+      "cadence": "on_change"
     },
     {
       "path": "/v1/openapi.json",
       "schema": "openapi/v1",
-      "cadence": "on_change",
-      "docs": "https://docs.moosematrix.com/api/openapi/",
-      "description": "OpenAPI 3.1 description of this release."
+      "cadence": "on_change"
     }
-  ],
-  "freshness": "Expected times are estimates based on file generation. Check source dates separately."
+  ]
 }

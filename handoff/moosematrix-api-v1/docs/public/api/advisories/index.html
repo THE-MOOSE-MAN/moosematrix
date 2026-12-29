@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Advisories · Moose Matrix Docs</title>
@@ -12,12 +12,17 @@
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
   <link rel="stylesheet" href="/assets/docs.css">
+  <link rel="stylesheet" href="/theme.css">
   <link rel="alternate" type="application/json" title="Documentation catalog" href="/catalog.json">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
   <defs>
+    <g id="i-contrast"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/></g>
+    <g id="i-system"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></g>
+    <g id="i-sun"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path id="i-moon" d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/>
     <path id="i-home" d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>
     <path id="i-stack" d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
     <g id="i-byte"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></g>
@@ -44,14 +49,23 @@
 </svg>
 <header class="top">
   <div class="bar">
-    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32">Moose Matrix <span aria-hidden="true">/</span><b>Docs</b></a>
+    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32"><span>Moose Matrix</span><span aria-hidden="true">/</span><b>Docs</b></a>
     <button type="button" class="find invoke" popovertarget="finder" aria-label="Find a topic"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-search"></use></svg><span>Find a topic</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></button>
     <a class="find fallback" href="/topics/" aria-label="Find a topic"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-search"></use></svg><span>Find a topic</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
     <nav class="external" aria-label="Other sites">
       <a href="https://github.com/THE-MOOSE-MAN">GitHub <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
       <a href="https://moosematrix.com/">Main site <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
     </nav>
-    <details class="mobile">
+    <details class="appearance" name="utilities">
+      <summary aria-label="Color theme" title="Color theme"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-contrast"></use></svg></summary>
+      <fieldset class="theme-choice">
+        <legend>Appearance</legend>
+        <label><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-system"></use></svg>System<input aria-label="System" type="radio" name="theme" id="theme-system" checked></label>
+        <label><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-sun"></use></svg>Light<input aria-label="Light" type="radio" name="theme" id="theme-light"></label>
+        <label><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-moon"></use></svg>Dark<input aria-label="Dark" type="radio" name="theme" id="theme-dark"></label>
+      </fieldset>
+    </details>
+    <details class="mobile" name="utilities">
       <summary aria-label="Documentation menu"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></summary>
       <div class="drawer">
         <nav class="contents" aria-label="Documentation">
@@ -125,6 +139,8 @@
         <tr><th scope="row"><code>window_days</code></th><td>integer</td></tr>
         <tr><th scope="row"><code>kev_recent</code></th><td>array</td></tr>
         <tr><th scope="row"><code>osv_counts</code></th><td>array</td></tr>
+        <tr><th scope="row"><code>attribution_url</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>attribution</code></th><td>array</td></tr>
       </tbody>
     </table>
     <a class="inline" href="/api/errors/">Handle request errors <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></a>

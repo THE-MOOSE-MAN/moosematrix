@@ -22,13 +22,27 @@
     <h2>Response fields</h2>
     <table>
       <thead><tr><th scope="col">Field</th><th scope="col">Type</th></tr></thead>
-      <tbody><tr><th scope="row"><code>schema_version</code></th><td>integer</td></tr><tr><th scope="row"><code>dataset</code></th><td>string</td></tr><tr><th scope="row"><code>release_tier</code></th><td>string</td></tr><tr><th scope="row"><code>series</code></th><td>array</td></tr></tbody>
+      <tbody>
+        <tr><th scope="row"><code>schema_version</code></th><td>integer</td></tr>
+        <tr><th scope="row"><code>dataset</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>release_tier</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>version</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>generated</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>as_of</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>notice</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>notices</code></th><td>array</td></tr>
+        <tr><th scope="row"><code>attribution_url</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>changelog_url</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>series</code></th><td>array</td></tr>
+      </tbody>
     </table>
     <a class="inline" href="/api/errors/">Handle request errors {{i:arrow}}</a>
   </div>
 </div>
 <details class="extra">
   <summary>Check units, dates and revisions</summary>
+  <p><code>version</code> identifies the release. <code>generated</code> gives the export time in UTC. The top-level <code>as_of</code> uses the first BLS series’ retrieval time when available and otherwise uses the export time. Check each series for its own date.</p>
+  <p>Follow <code>changelog_url</code> to compare releases. Preserve the BLS <code>notice</code>, the agency <code>notices</code> and the source link in <code>attribution_url</code>.</p>
   <p>Match <code>source</code> and <code>series_id</code>. Check <code>units</code> and <code>seasonal_adj</code> before comparing observations. The observation’s <code>period</code> describes what it measures. The series’ <code>as_of</code> records the retrieval date.</p>
   <p>Keep missing values distinct from zero. Look for a new <code>vintage_no</code> or a changed <code>revision_flag</code> when a source revises an earlier period. Label calculated values <strong>Moose Matrix-derived</strong>.</p>
 </details>

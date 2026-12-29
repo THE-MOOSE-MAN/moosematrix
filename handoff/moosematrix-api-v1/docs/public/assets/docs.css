@@ -1,18 +1,11 @@
 /* Moose Matrix Docs. The device supplies the typefaces. */
 :root {
-  color-scheme: light;
-  --ink: #101e3a;
-  --text: #394965;
-  --link: #124ddc;
-  --soft: #eaf2ff;
-  --line: #d9e1ee;
-  --edge: #c9d5e8;
   --gutter: clamp(1.6rem, 3.6vw, 3.75rem);
   --bar: 4.5rem;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   color: var(--text);
-  background: #fff;
+  background: var(--page);
   line-height: 1.55;
   scroll-padding-top: calc(var(--bar) + 1.5rem);
   -webkit-text-size-adjust: 100%;
@@ -21,8 +14,8 @@
 body, h1, h2, h3, figure, pre, p { margin: 0 }
 a { color: var(--link); text-decoration: none; text-underline-offset: .22em }
 a:hover, .reading p a, .start a, .note a { text-decoration: underline }
-:focus-visible { outline: 3px solid #315de1; outline-offset: 3px; border-radius: .25rem }
-.skip { position: fixed; left: 1rem; top: -8rem; padding: .7rem; color: #fff; background: var(--ink); z-index: 8 }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: .25rem }
+.skip { position: fixed; left: 1rem; top: -8rem; padding: .7rem; color: var(--page); background: var(--ink); z-index: 8 }
 .skip:focus { top: .5rem }
 h1, h2, h3, strong, dt { color: var(--ink); font-weight: 700 }
 h1 { font-size: clamp(2rem, 3.45vw, 3.25rem); line-height: 1.12; letter-spacing: -.048em; text-wrap: balance }
@@ -34,21 +27,21 @@ button { background: none; padding: 0; border: 0 }
 .icon { display: inline-block; height: 1.22em; width: 1.22em; fill: none; flex: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.21em }
 a .icon:only-child { width: 1em; height: 1em; vertical-align: -.12em }
 code, kbd { font-family: var(--mono); font-size: .92em; overflow-wrap: anywhere }
-p code, li code, kbd { background: #eef3fb; color: #1d3763; border-radius: .3rem; padding: .13em .27em }
+p code, li code, kbd { background: var(--inline); color: var(--code-ink); border-radius: .3rem; padding: .13em .27em }
 p, dd, li { overflow-wrap: break-word }
 kbd { border: 1px solid var(--line); white-space: nowrap }
 /* One shared header and navigation. */
-.top { position: sticky; inset-block-start: 0; background: #fff; border-bottom: 1px solid var(--line); z-index: 3 }
+.top { position: sticky; inset-block-start: 0; background: var(--page); border-bottom: 1px solid var(--line); z-index: 3 }
 .bar, .shell { max-width: 96rem; margin-inline: auto; display: grid }
-.bar { height: var(--bar); grid-template-columns: 1fr minmax(15rem, 39%) 1fr; align-items: center; gap: 1.5rem; padding-inline: clamp(1rem, 2.4vw, 2.5rem) }
+.bar { height: var(--bar); grid-template-columns: minmax(max-content,1fr) minmax(13rem,36%) 1fr auto; align-items: center; gap: 1.5rem; padding-inline: clamp(1rem, 2.4vw, 2.5rem) }
 .brand, .find, .external, .external a, .sites, .sites a, .mobile summary, .all, .pager a, .inline { display: flex; align-items: center }
 .brand { gap: .5em; font-size: clamp(1.1rem, 1.6vw, 1.42rem); letter-spacing: -.043em; color: var(--ink); font-weight: 700; width: max-content; white-space: nowrap }
 .brand img { width: 1.43em; height: auto }
-.brand span { color: #a6b6cf; font-weight: 400 }
+.brand span[aria-hidden] { color: #a6b6cf; font-weight: 400 }
 .brand b { font-weight: 600; color: var(--link) }
 .brand:hover, .find:hover, .feature:hover, .quick a:hover, .contents a:hover, .suggestions a:hover, .directory a:hover { text-decoration: none }
-.find { font-size: .975rem; gap: .8rem; padding: 0 .9rem; height: 2.72rem; color: var(--text); width: 100%; background: #f8faff; border-radius: .6rem; border: 1px solid var(--edge) }
-.find .icon:last-child { margin-left: auto; width: .95em; color: #526584 }
+.find { font-size: .975rem; gap: .8rem; padding: 0 .9rem; height: 2.72rem; color: var(--text); width: 100%; background: var(--raised); border-radius: .6rem; border: 1px solid var(--edge) }
+.find .icon:last-child { margin-left: auto; width: .95em; color: var(--text) }
 .find:hover { color: var(--link); border-color: #749cff }
 .external, .sites { justify-content: flex-end; gap: 1.2rem; font-size: .96rem; font-weight: 500; white-space: nowrap }
 .external a, .sites a { gap: .25em; min-height: 44px }
@@ -66,6 +59,35 @@ main { padding: clamp(2rem,3vw,3.25rem) var(--gutter) 4rem; min-width: 0; font-s
 main:focus { outline: none }
 main > h2, .reading h2 { margin-top: 2.25rem }
 .lead { color: var(--text); font-size: clamp(1.075rem,1.45vw,1.32rem); margin: .85rem 0 1.6rem; max-width: 62ch; letter-spacing: -.01em }
+/* Theme selection. Preview uses native radios. The host serves the same
+   layout with /theme links and a cookie-selected stylesheet. */
+.appearance { position: relative; justify-self: end }
+.appearance summary {
+  display: grid; place-items: center; list-style: none; width: 44px; height: 44px;
+  color: var(--ink); border-radius: .55rem; font-size: 1.06rem
+}
+.appearance summary::-webkit-details-marker { display: none }
+.appearance[open] summary, .appearance summary:hover { color: var(--link); background: var(--soft) }
+.theme-choice {
+  position: absolute; z-index: 1; inset: calc(100% + .45rem) 0 auto auto;
+  margin: 0; padding: .45rem; width: 11.6rem; min-width: 0;
+  border-radius: .8rem; border: 1px solid var(--edge); background: var(--page);
+  box-shadow: 0 10px 30px rgb(4 18 50 / .16); font-size: .96rem
+}
+.theme-choice legend, .theme-choice strong {
+  display: block; padding: .5rem .7rem; color: var(--text); font-size: .85em; font-weight: 600
+}
+.theme-choice legend { float: left; width: 100% }
+.theme-choice :is(a,label) {
+  display: flex; clear: both; align-items: center; min-height: 44px; cursor: pointer;
+  color: var(--ink); padding: .5rem .7rem; gap: .8em; border-radius: .42rem
+}
+.theme-choice :is(a,label):hover { background: var(--raised); text-decoration: none }
+.theme-choice label:has(:checked) { background: var(--soft); color: var(--link); font-weight: 600 }
+.theme-choice input { margin: 0 0 0 auto; accent-color: var(--link); width: 1.05rem; height: 1.05rem }
+.brand img { border-radius: 22%; outline: 1px solid var(--logo-edge) }
+.terminal { outline: 1px solid var(--panel-edge) }
+.feature img { filter: var(--artwork); mix-blend-mode: var(--blend,normal) }
 /* Home */
 .features { margin-top: 2rem; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,1.8vw,1.8rem) }
 .feature { padding: .55rem clamp(1rem,1.9vw,2rem) 1.7rem; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; border-radius: 1rem; border: 1px solid var(--edge); box-shadow: 0 2px 5px #1b4c9805; position: relative }
@@ -78,7 +100,7 @@ main > h2, .reading h2 { margin-top: 2.25rem }
 .quick h2 { margin-bottom: 1rem }
 .quick a, .directory a { display: flex; align-items: center; color: var(--ink); font-weight: 600; gap: 1.05rem; padding: 1rem .65rem; border-top: 1px solid var(--line); letter-spacing: -.02em }
 .quick a:last-child, .directory a:last-child { border-bottom: 1px solid var(--line) }
-.quick a:hover, .directory a:hover, .suggestions a:hover, .suggestions a:focus-visible { color: var(--link); background: #f4f8ff }
+.quick a:hover, .directory a:hover, .suggestions a:hover, .suggestions a:focus-visible { color: var(--link); background: var(--raised) }
 .quick span { margin-left: auto; color: var(--text); font-size: .88em; font-weight: 400 }
 .quick a .icon { color: var(--text) }
 .quick .icon:last-child, .directory .icon:last-child, .suggestions .icon:last-child { width: 1em; height: 1em }
@@ -92,9 +114,9 @@ main > h2, .reading h2 { margin-top: 2.25rem }
 .lesson { display: grid; grid-template-columns: minmax(0,1fr) minmax(11.5rem,21%); gap: 4.5% }
 .steps { display: flex; align-items: center; justify-content: space-between; margin: 1.3rem 0 1.8rem; gap: .55rem }
 .steps a { display: flex; align-items: center; gap: .56rem; color: var(--text); font-weight: 500; padding: .55rem .16rem .83rem; border-bottom: .2rem solid transparent; line-height: 1.3 }
-.steps span { display: grid; place-items: center; width: 1.7em; height: 1.7em; background: #ecf1f8; border-radius: 50%; font-size: .9em; font-weight: 600 }
+.steps span { display: grid; place-items: center; width: 1.7em; height: 1.7em; background: var(--inline); border-radius: 50%; font-size: .9em; font-weight: 600 }
 .steps a[aria-current] { border-color: var(--link); color: var(--link); font-weight: 700 }
-.steps a[aria-current] span { color: #fff; background: var(--link) }
+.steps a[aria-current] span { color: var(--page); background: var(--link) }
 .steps::before, .steps::after { content:''; flex: 1; border-top: 1px solid var(--edge) }
 .steps a:first-child { order: -1 }
 .steps a:nth-child(2) { order: 0 }
@@ -105,11 +127,11 @@ main > h2, .reading h2 { margin-top: 2.25rem }
 .toc strong { display: block; font-size: 1.1em; margin: 0 0 1rem }
 .toc a { display: block; padding: .48em .7em; margin-left: -.7em; border-left: 3px solid transparent; color: var(--text) }
 .toc a[aria-current] { border-color: var(--link); color: var(--link); font-weight: 600 }
-.diagram { display: grid; padding: clamp(1.5rem,3vw,3rem) clamp(1rem,4vw,4rem); gap: .85rem; border-radius: .85rem; border: 1px solid var(--edge); background: radial-gradient(#dfe8f8 .8px, transparent 1px) 0 0 / 14px 14px, #fbfdff }
+.diagram { display: grid; padding: clamp(1.5rem,3vw,3rem) clamp(1rem,4vw,4rem); gap: .85rem; border-radius: .85rem; border: 1px solid var(--edge); background: radial-gradient(var(--line) .8px, transparent 1px) 0 0 / 14px 14px, var(--raised) }
 .diagram div { display: grid; grid-template-columns: 58% 1fr; align-items: center }
-.diagram code { font-weight: 600; font-size: 1.15em; color: var(--ink); padding: .42em; background: white; text-align: center; border-radius: .48rem; border: 1px solid #8294b4 }
+.diagram code { font-weight: 600; font-size: 1.15em; color: var(--ink); padding: .42em; background: var(--page); text-align: center; border-radius: .48rem; border: 1px solid #8294b4 }
 .diagram .pending { color: var(--link); border: 1px dashed currentColor }
-.diagram .active { color: #1246c0; border-color: #386ffe; background: linear-gradient(110deg,#edf5ff,#dbe9ff) }
+.diagram .active { color: var(--link); border-color: var(--link); background: var(--soft) }
 .diagram .value { justify-self: center; color: var(--link); padding-inline: 1.3em }
 .diagram span { display: flex; align-items: center; gap: .7em; margin-left: .6em; font-size: .94em }
 .diagram span::before { content:''; flex: 1; height: 1px; background: #96a7c3; max-width: 4.6rem }
@@ -120,7 +142,7 @@ main > h2, .reading h2 { margin-top: 2.25rem }
 .pager a:last-child { text-align: right }
 /* Reference */
 .method { display: flex; align-items: center; gap: .75em; margin: -.3rem 0 2rem; color: var(--ink) }
-.method b { color: #096735; background: #e1f5e7; font-size: .83em; padding: .18rem .63rem; border-radius: .52rem }
+.method b { color: var(--positive); background: var(--positive-bg); font-size: .83em; padding: .18rem .63rem; border-radius: .52rem }
 .method code { font-size: 1em }
 .reference { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0,1.18fr); gap: .65rem 4%; align-items: start }
 .reference h2 { font-size: clamp(1.34rem,1.9vw,1.8rem) }
@@ -147,7 +169,7 @@ th:first-child { padding-left: .1em }
 .errors th, .errors td { padding: 1.22rem .55rem }
 .errors td:nth-child(2) { color: var(--ink); font-weight: 600; width: 26% }
 .errors th code { font: bold 1em/1.3 var(--mono); display: inline-block; background: var(--soft); padding: .2em .65em; border-radius: .4rem }
-.note { background: #edf5ff; padding: 1.05em 1.2em; border-radius: .66rem; font-size: .96em; color: #273e60 }
+.note { background: var(--soft); padding: 1.05em 1.2em; border-radius: .66rem; font-size: .96em; color: var(--code-ink) }
 .note .icon { color: var(--link) }
 .extra { margin-top: 1.2rem; border-block: 1px solid var(--line); max-width: 72ch }
 .extra + .extra { margin-top: 0; border-top: 0 }
@@ -171,7 +193,7 @@ th:first-child { padding-left: .1em }
   .invoke { display: flex }
   #finder:popover-open { display: block }
 }
-#finder { color: var(--text); padding: 0; width: min(37rem, 94vw); max-height: 86vh; max-height: 86dvh; border: 1px solid var(--edge); border-radius: 1.1rem; background: #fff; box-shadow: 0 18px 65px #10275335; overscroll-behavior: contain; scroll-padding: 1rem }
+#finder { color: var(--text); padding: 0; width: min(37rem, 94vw); max-height: 86vh; max-height: 86dvh; border: 1px solid var(--edge); border-radius: 1.1rem; background: var(--page); box-shadow: 0 18px 65px #10275335; overscroll-behavior: contain; scroll-padding: 1rem }
 #finder::backdrop { background: #0b285463 }
 .find-head, .suggestions a, .find-all { display: flex; align-items: center; gap: .9rem }
 .find-head { border-bottom: 1px solid var(--line); padding: .75rem 1.35rem }
@@ -186,7 +208,7 @@ th:first-child { padding-left: .1em }
 @media (max-width: 70rem) {
   .toc { display: none }
   .lesson { grid-template-columns: 1fr }
-  .bar { grid-template-columns: auto 1fr auto }
+  .bar { grid-template-columns: auto minmax(0,1fr) auto auto; gap: 1rem }
   .terminal { padding-inline: 1rem }
   .reference { grid-template-columns: 1fr; gap: .5rem }
   .reference .terminal { grid-column: auto; grid-row: auto; width: 100% }
@@ -206,7 +228,7 @@ th:first-child { padding-left: .1em }
   .mobile summary { width: 44px; height: 44px; justify-content: center; list-style: none; color: var(--ink); font-size: 1.15rem }
   .mobile summary::-webkit-details-marker { display: none }
   .mobile:not([open]) summary .icon:last-child, .mobile[open] summary .icon:first-child { display: none }
-  .drawer { position: absolute; top: 100%; left: 0; right: 0; border-block: 1px solid var(--line); background: white; max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 16px 24px #1526491a; padding: .5rem var(--gutter) 1.5rem }
+  .drawer { position: absolute; top: 100%; left: 0; right: 0; border-block: 1px solid var(--line); background: var(--page); max-height: calc(100vh - var(--bar)); max-height: calc(100dvh - var(--bar)); overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 16px 24px #1526491a; padding: .5rem var(--gutter) 1.5rem }
   .drawer .contents { padding: 0; font-size: 1rem }
   .drawer .group { margin-top: .4rem }
   .sites { justify-content: flex-start; padding: .75rem 1rem; margin-top: 1rem; border-top: 1px solid var(--line) }
@@ -253,7 +275,7 @@ th:first-child { padding-left: .1em }
   .suggestions a { gap: .7rem; padding-inline: .48rem }
 }
 @media (max-width: 22rem) {
-  .brand img { display: none }
+
   .steps span { display: none }
   .feature strong { font-size: 1.1rem }
   .feature { padding-left: .77rem }
@@ -283,7 +305,7 @@ th:first-child { padding-left: .1em }
 .api-head h1 { display: flex; align-items: center; flex-wrap: wrap; gap: .35em }
 .api-head h1 span {
   padding: .23em .58em; border-radius: .36em; line-height: 1.1;
-  background: #e7efff; color: #124bcc; font-size: .47em; font-weight: 650; letter-spacing: -.025em
+  background: var(--soft); color: var(--link); font-size: .47em; font-weight: 650; letter-spacing: -.025em
 }
 .api-head .lead { margin: .7rem 0 clamp(1.6rem, 2.3vw, 2.35rem) }
 .first-call {
@@ -308,7 +330,7 @@ th:first-child { padding-left: .1em }
 .row-title a { font-size: .97em }
 .row-title a .icon { width: 1.15em; height: 1.15em }
 .preview-note {
-  margin: .08rem 0 .3rem; font-size: .91em; color: #465877; line-height: 1.48
+  margin: .08rem 0 .3rem; font-size: .91em; color: var(--text); line-height: 1.48
 }
 .datasets-list { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--line) }
 .datasets-list li { border-bottom: 1px solid var(--line) }
@@ -318,7 +340,7 @@ th:first-child { padding-left: .1em }
   padding: clamp(1rem,1.35vw,1.3rem) clamp(.6rem,1.25vw,1.35rem);
   color: var(--text); line-height: 1.4
 }
-.datasets-list a:hover, .datasets-list a:focus-visible { background: #f6f9ff; text-decoration: none }
+.datasets-list a:hover, .datasets-list a:focus-visible { background: var(--raised); text-decoration: none }
 .datasets-list a:hover strong, .datasets-list a:focus-visible strong { color: var(--link) }
 .datasets-list a > .icon { color: var(--link); width: 100%; height: auto; stroke-width: 1.85 }
 .datasets-list .about { font-size: .96em; letter-spacing: -.01em }
@@ -349,6 +371,8 @@ th:first-child { padding-left: .1em }
   .api-resources a { gap: .4em }
 }
 @media (max-width: 23rem) {
+  .brand span { display: none }
+  .brand { gap: .52em; font-size: 1.05rem }
   .api-head h1 { font-size: 1.82rem }
   .row-title { align-items: flex-start; flex-direction: column }
 }

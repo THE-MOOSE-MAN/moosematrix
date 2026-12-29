@@ -1,26 +1,50 @@
-# Merge into a dedicated HTTPS server for docs.moosematrix.com ONLY at launch.
-# Keep the current 403/noindex vhost intact pending approval.
-# Use a fresh release directory, read-only to the server. Load mime.types at http level.
-root /srv/moose-docs/current/public;
-index index.html;
-autoindex off;
-server_tokens off;
+# Dedicated HTTPS server template for a FUTURE launch, never a snippet to
+# append to the shared lock vhost. Until approved keep both public hosts locked.
+# In isolated staging substitute the private listen address, host, certificate
+# include, root and redirect origins. Load mime.types and the companion maps
+# at http level. Keep existing limits, access controls and ACME arrangements.
+server {
+    listen 443 ssl;
+    server_name docs.moosematrix.com;
+    # Placeholder for the operator's existing certificate/key and TLS policy.
+    include /etc/nginx/snippets/docs-tls.conf;
+    root /srv/moose-docs/current/public;
+    index index.html;
+    autoindex off;
+    server_tokens off;
 
-# Preserve existing TLS and HSTS policy. Reconcile all inherited add_header directives.
-add_header Content-Security-Policy "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" always;
-add_header Referrer-Policy "no-referrer" always;
-add_header X-Content-Type-Options "nosniff" always;
-add_header X-Frame-Options "DENY" always;
-add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-add_header Cache-Control "no-cache" always;
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header Content-Security-Policy "default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'" always;
+    add_header Referrer-Policy "no-referrer" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header Cache-Control $mm_docs_cache always;
+    add_header Vary $mm_docs_vary always;
+    add_header Allow $mm_docs_allow always;
+    add_header Set-Cookie $mm_docs_cookie always;
+    # Keep this header until an explicit indexing decision.
+    add_header X-Robots-Tag "noindex" always;
 
-# Only GET and HEAD. Keep any existing ACME challenge handling separate.
-if ($request_method !~ ^(GET|HEAD)$) { return 405; }
-# Only redirect an explicit browser request, never an internal index lookup.
-if ($request_uri ~ "^(/[a-z0-9/-]*)index[.]html(?:[?]|$)") {
-    return 308 https://docs.moosematrix.com$1$is_args$args;
+    if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+    # Test the original request only. Directory-index subrequests must not loop.
+    if ($request_uri ~ "^(/(?:[a-z0-9-]+/)*)index[.]html(?:[?]|$)") {
+        return 301 https://docs.moosematrix.com$1$is_args$args;
+    }
+    if ($request_uri ~ "^(/(?:[a-z0-9-]+/)*[a-z0-9-]+)[.]html(?:[?]|$)") {
+        return 301 https://docs.moosematrix.com$1/$is_args$args;
+    }
+    # Mirror the existing cookie route in this static server. If the outer
+    # proxy already handles /theme use just one handler. Keep its rate limits.
+    location = /theme {
+        return 303 https://docs.moosematrix.com$mm_docs_return_path;
+    }
+    location = /theme.css {
+        default_type text/css;
+        try_files /$mm_theme_css_file =404;
+    }
+    error_page 404 /404.html;
+    location = /404.html { internal; }
+    location ~ (^|/)[.] { return 404; }
+    location / { try_files $uri $uri/ =404; }
 }
-error_page 404 /404.html;
-location = /404.html { internal; }
-location ~ (^|/)[.] { return 404; }
-location / { try_files $uri $uri/ =404; }

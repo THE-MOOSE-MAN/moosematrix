@@ -8,11 +8,14 @@
   <nav class="jump apilinks" aria-label="Machine-readable files">
     <a href="{{data-root}}openapi.json">OpenAPI document {{i:out}}</a>
     <a href="{{data-root}}{{index-file}}">{{index-label}} {{i:out}}</a>
+    <a href="{{data-root}}status.json">Snapshot status {{i:out}}</a>
+    <a href="{{data-root}}changelog.json">Economy changelog {{i:out}}</a>
+    <a href="{{data-root}}releases.json">Release history {{i:out}}</a>
   </nav>
   <h2>Find a dataset</h2>
-  <p>Start with the index. Each entry gives the path, schema version and expected update schedule. Use the matching <code>GET</code> operation in the OpenAPI document to check the response fields. Only request paths in the current index.</p>
+  <p>Start with the index. Each entry gives the path, schema version and expected update schedule. Use the matching <code>GET</code> operation in the OpenAPI document to find the relevant guide or response format. Only request paths in the current index.</p>
   <h2>Check freshness</h2>
-  <p>Read <code>generated</code> in UTC. The expected update time is an estimate based on the schedule. Check the source dates in the records before relying on the data. A newly generated file can contain older observations.</p>
+  <p>Read <code>generated</code> in UTC. Use <code>generated_at</code> for the economy changelog. The schedule gives an estimated update interval. Check the source dates in the records before relying on the data. A newly generated file can contain older observations.</p>
   <p>Keep your last successful snapshot if a request fails. When a response includes an <code>ETag</code>, send it with <code>If-None-Match</code> on the next request. A <code>304</code> means the saved copy is still current.</p>
   <h2>For agents</h2>
   <p>Use the <a href="/llms.txt">text index</a> or the <a href="/catalog.json">documentation catalog</a> to locate a guide. The <a href="{{data-root}}attribution.json">attribution file</a> describes the sources. Keep each record’s notices and license with it.</p>

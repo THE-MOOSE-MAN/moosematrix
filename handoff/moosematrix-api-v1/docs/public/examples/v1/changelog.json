@@ -1,0 +1,13 @@
+{
+  "dataset": "economy",
+  "version": "example-monthly-1",
+  "prev_version": null,
+  "generated_at": "2026-12-01T12:00:00Z",
+  "summary": {
+    "added": 0,
+    "revised": 0,
+    "removed": 0,
+    "metadata": 0
+  },
+  "changes": []
+}

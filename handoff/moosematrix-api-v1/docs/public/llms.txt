@@ -15,7 +15,7 @@
 - [Public data API](https://docs.moosematrix.com/api/) — Browse Moose Matrix JSON datasets, update schedules, request examples and machine-readable API documentation.
 - [Advisories](https://docs.moosematrix.com/api/advisories/) — Make your first request and read curated advisory counts and recent CISA KEV entries.
 - [Economy](https://docs.moosematrix.com/api/economy/) — Understand a series, its observations, units, retrieval dates and revisions.
-- [Hacker News topics](https://docs.moosematrix.com/api/hn-topics/) — Read weekly topic counts and discussion metadata from Hacker News.
+- [Hacker News topics](https://docs.moosematrix.com/api/hn-topics/) — Read topic counts and metadata for the latest Hacker News discussions.
 - [Handle request errors](https://docs.moosematrix.com/api/errors/) — Check the request method and path, back off after a rate limit and distinguish missing from empty data.
 - [Sources and attribution](https://docs.moosematrix.com/api/attribution/) — Look up data sources, reuse notices and retrieval dates for the public datasets.
 - [OpenAPI](https://docs.moosematrix.com/api/openapi/) — Locate the API description and map its operations to the dataset guides.
@@ -27,3 +27,6 @@ Example responses only. The data service is closed.
 - [Dataset index](https://docs.moosematrix.com/examples/v1/index.json)
 - [OpenAPI](https://docs.moosematrix.com/examples/v1/openapi.json)
 - [Attribution](https://docs.moosematrix.com/examples/v1/attribution.json)
+- [Snapshot status](https://docs.moosematrix.com/examples/v1/status.json)
+- [Economy changelog](https://docs.moosematrix.com/examples/v1/changelog.json)
+- [Release history](https://docs.moosematrix.com/examples/v1/releases.json)

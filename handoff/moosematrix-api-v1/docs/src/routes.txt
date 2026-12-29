@@ -9,7 +9,7 @@ money|/apps/moose-money/|M2 · Moose Money|Use the personal finance calculators 
 api|/api/|Public data API|Browse Moose Matrix JSON datasets, update schedules, request examples and machine-readable API documentation.|api
 advisories|/api/advisories/|Advisories|Make your first request and read curated advisory counts and recent CISA KEV entries.|advisories
 economy|/api/economy/|Economy|Understand a series, its observations, units, retrieval dates and revisions.|economy
-hn|/api/hn-topics/|Hacker News topics|Read weekly topic counts and discussion metadata from Hacker News.|hn
+hn|/api/hn-topics/|Hacker News topics|Read topic counts and metadata for the latest Hacker News discussions.|hn
 errors|/api/errors/|Handle request errors|Check the request method and path, back off after a rate limit and distinguish missing from empty data.|errors
 sources|/api/attribution/|Sources and attribution|Look up data sources, reuse notices and retrieval dates for the public datasets.|sources
 openapi|/api/openapi/|OpenAPI|Locate the API description and map its operations to the dataset guides.|openapi

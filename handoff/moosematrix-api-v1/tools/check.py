@@ -1,9 +1,12 @@
 """Optional off-site verification. Uses only the standard library."""
 from html.parser import HTMLParser
 from pathlib import Path
-import json, re, xml.etree.ElementTree as ET
+import json, re, sys, xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
-base=Path(__file__).resolve().parents[1] / 'docs' / 'public'
+mode=sys.argv[1] if len(sys.argv)>1 else 'public'
+assert mode in ('public','staging','release')
+base=Path(__file__).resolve().parents[1] / 'docs' / mode
+assert ('Disallow: /' in (base/'robots.txt').read_text()) == (mode!='release')
 urls=set()
 targets=[]
 ids={}
@@ -20,6 +23,12 @@ class Scan(HTMLParser):
         for attr in ('src','href'):
             if attr not in d:continue
             v=d[attr]
+            host=urlsplit(v).hostname or ''
+            if not host or host=='moosematrix.com' or host.endswith('.moosematrix.com'):
+                assert not urlsplit(v).path.endswith('.html'), (p,v)
+            if v.startswith('/theme?'):
+                assert mode!='public' and tag=='a'
+                continue
             if v.startswith('https://'):
                 assert tag=='a' or d.get('rel')=='canonical', p
                 continue
@@ -35,6 +44,13 @@ for p in base.rglob('*'):
     if p.suffix!='.html':continue
     page=p.read_text()
     assert page.count('<h1>')==1 and '{{' not in page and "script-src 'none'" in page
+    assert ('name="robots" content="noindex"' in page)==(p.name=='404.html' or mode!='release')
+    if mode=='public':
+        assert 'id="theme-system" checked' in page and page.count('type="radio"')==3
+    else:
+        target='/' if p.name=='404.html' else '/'+p.relative_to(base).as_posix()[:-len("index.html")]
+        for style in ('system','light','dark'):
+            assert 'href="/theme?set='+style+'&amp;to='+target+'"' in page,(p,style)
     ids[p]=set()
     Scan().feed(page)
     if p.name=='index.html':

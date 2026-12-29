@@ -1,0 +1,12 @@
+{
+  "schema": "releases/v1",
+  "generated": "2026-12-01T12:00:00Z",
+  "releases": [
+    {
+      "dataset": "economy",
+      "release_tier": "monthly",
+      "version": "example-monthly-1",
+      "generated": "2026-12-01T12:00:00Z"
+    }
+  ]
+}

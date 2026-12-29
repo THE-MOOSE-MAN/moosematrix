@@ -1,0 +1,18 @@
+{
+  "schema": "status/v1",
+  "generated": "2026-12-01T12:00:00Z",
+  "datasets": [
+    {
+      "id": "advisories",
+      "schema": "advisories/v1",
+      "generated": "2026-12-01T12:00:00Z",
+      "cadence": "hourly"
+    },
+    {
+      "id": "attribution",
+      "schema": "attribution/v1",
+      "generated": "2026-12-01T12:00:00Z",
+      "cadence": "on_change"
+    }
+  ]
+}

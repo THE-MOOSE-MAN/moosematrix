@@ -279,15 +279,174 @@
         }
       }
     },
-    "/v1/openapi.json": {
+    "/v1/status.json": {
       "get": {
-        "summary": "OpenAPI 3.1 description of this release.",
+        "summary": "Snapshot generation times by dataset.",
         "externalDocs": {
           "url": "https://docs.moosematrix.com/api/openapi/"
         },
         "responses": {
           "200": {
-            "description": "OpenAPI 3.1 description of this release.",
+            "description": "Snapshot generation times by dataset.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Status"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/changelog.json": {
+      "get": {
+        "summary": "Economy release changes.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/openapi/"
+        },
+        "responses": {
+          "200": {
+            "description": "Economy release changes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Changelog"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/releases.json": {
+      "get": {
+        "summary": "Published economy versions.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/openapi/"
+        },
+        "responses": {
+          "200": {
+            "description": "Published economy versions.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Releases"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "OpenAPI description.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/openapi/"
+        },
+        "responses": {
+          "200": {
+            "description": "OpenAPI description.",
             "content": {
               "application/json": {
                 "schema": {
@@ -366,7 +525,7 @@
           "generated",
           "docs",
           "endpoints",
-          "preview"
+          "attribution_url"
         ]
       },
       "Endpoint": {
@@ -380,31 +539,12 @@
           },
           "cadence": {
             "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "generated": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "docs": {
-            "type": "string"
-          },
-          "expected_next": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "format": "date-time"
           }
         },
         "required": [
           "path",
           "schema",
-          "cadence",
-          "description",
-          "docs"
+          "cadence"
         ]
       },
       "Error": {
@@ -477,7 +617,9 @@
           "generated",
           "window_days",
           "kev_recent",
-          "osv_counts"
+          "osv_counts",
+          "attribution_url",
+          "attribution"
         ]
       },
       "KEV": {
@@ -589,7 +731,13 @@
           "schema_version",
           "dataset",
           "release_tier",
+          "version",
           "generated",
+          "as_of",
+          "notice",
+          "notices",
+          "attribution_url",
+          "changelog_url",
           "series"
         ]
       },
@@ -751,7 +899,9 @@
           "generated",
           "week_start",
           "topics",
-          "discussions"
+          "discussions",
+          "attribution_url",
+          "attribution"
         ]
       },
       "Topic": {
@@ -813,6 +963,181 @@
           "sources"
         ]
       },
+      "Status": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "datasets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusEntry"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "datasets"
+        ]
+      },
+      "StatusEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "cadence": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "Changelog": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "prev_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/Summary"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
+          }
+        },
+        "required": [
+          "dataset",
+          "version",
+          "prev_version",
+          "generated_at",
+          "summary",
+          "changes"
+        ]
+      },
+      "Summary": {
+        "type": "object",
+        "properties": {
+          "added": {
+            "type": "integer"
+          },
+          "revised": {
+            "type": "integer"
+          },
+          "removed": {
+            "type": "integer"
+          },
+          "metadata": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "Change": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "series_id": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string"
+          },
+          "change_kind": {
+            "type": "string"
+          },
+          "old_value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "new_value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "vintage_no": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "Releases": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "releases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Release"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "releases"
+        ]
+      },
+      "Release": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string"
+          },
+          "release_tier": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": []
+      },
       "Source": {
         "type": "object",
         "properties": {
@@ -844,7 +1169,10 @@
             "type": "string"
           },
           "changes": {
-            "type": "string"
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
           },
           "license_text": {
             "type": [

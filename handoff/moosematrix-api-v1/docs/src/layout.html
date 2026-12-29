@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>{{title}} · Moose Matrix Docs</title>
@@ -11,6 +11,7 @@
   {{canonical}}
   <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
   <link rel="stylesheet" href="/assets/docs.css">
+  <link rel="stylesheet" href="/theme.css">
   <link rel="alternate" type="application/json" title="Documentation catalog" href="/catalog.json">
 </head>
 <body>
@@ -18,14 +19,18 @@
 {{icons}}
 <header class="top">
   <div class="bar">
-    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32">Moose Matrix <span aria-hidden="true">/</span><b>Docs</b></a>
+    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32"><span>Moose Matrix</span><span aria-hidden="true">/</span><b>Docs</b></a>
     <button type="button" class="find invoke" popovertarget="finder" aria-label="Find a topic">{{i:search}}<span>Find a topic</span>{{i:next}}</button>
     <a class="find fallback" href="/topics/" aria-label="Find a topic">{{i:search}}<span>Find a topic</span>{{i:next}}</a>
     <nav class="external" aria-label="Other sites">
       <a href="https://github.com/THE-MOOSE-MAN">GitHub {{i:out}}</a>
       <a href="https://moosematrix.com/">Main site {{i:out}}</a>
     </nav>
-    <details class="mobile">
+    <details class="appearance" name="utilities">
+      <summary aria-label="Color theme" title="Color theme">{{i:contrast}}</summary>
+{{choice}}
+    </details>
+    <details class="mobile" name="utilities">
       <summary aria-label="Documentation menu">{{i:menu}}{{i:close}}</summary>
       <div class="drawer">
         {{nav}}

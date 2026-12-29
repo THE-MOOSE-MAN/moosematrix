@@ -1,39 +1,31 @@
-# Moose Matrix · Public data API V1
+# Moose Matrix API and Docs V1.1
 
-Start with the **API overview**. The ZIP includes an offline review copy. Extract it and open `offline/api/index.html` in a browser. For the real host layout, privately serve docs/public/ at the site root and visit /api/. The offline copy is included only in the ZIP. From a source checkout, recreate it with `python3 tools/offline.py offline`. Links to other Moose Matrix sites and GitHub require network access.
+Open `offline/api/index.html` after extracting the ZIP. This is the public data API overview in the shared Docs design. The ZIP includes the offline copy. From a source checkout, run `python3 tools/offline.py offline` to create it in a new directory.
 
-This is a private review candidate. Both public hosts should retain their 403 and noindex settings. There is no deployment, data collection, billing, or change to the running exporter in this package.
+**Private review only.** Leave the current 403 and noindex configuration in place on both public hosts. Nothing here publishes data, starts a service, changes DNS or modifies the Moose Core exporter. The example timestamps and empty record lists illustrate the format. Running the displayed cURL commands against a locked service will not retrieve the examples.
 
-## What belongs where
+## What to inspect
 
-| Folder | Use |
+1. Open the overview, choose a dataset and compare its response fields with its sample JSON. On a narrow screen, open the menu and topic finder. The finder lists topics without a search service.
+2. Use the half-circle button in the header. System follows the device. In the offline copy and static preview, Light and Dark apply to the current page in browsers with CSS :has() support. The hosted modes reuse the shared Matrix preference.
+3. Follow OpenAPI for the example specification, index, snapshot status, economy changelog and release history. The attribution guide lists notices. The BLS retrieval date is a template, since the examples contain no observations.
+4. Check the existing app guides. The approved Moose Money target is https://apps.moosematrix.com/m2/. Confirm this route on the separate apps host before launch.
+
+## Files and builds
+
+| Location | Use |
 | --- | --- |
-| docs/public/ | Complete static docs preview for Moose Web, with the existing guides and the new API overview. The subdomain serves this directory as its root. |
-| docs/src/ | Handwritten HTML fragments, CSS, artwork, routes and preview/release copy. |
-| api/preview/v1/ | Six illustrative JSON files, including the discovery index and OpenAPI description. No real records or live timestamps. Never promote this directory to production. |
-| tools/ | Optional offline packaging and validation on a trusted workstation or Moose Core. Keep outside all web roots. |
-| ops/ | Example Nginx fragments for review and future integration into the existing hosts. None are loaded. |
+| docs/src/ | Handwritten HTML fragments, CSS, logo, illustrations, palette files and route list |
+| docs/public/ | Prebuilt static preview. Serve this folder at the root of a private test host and visit /api/ |
+| docs/staging/ | Optional build with shared /theme links, preview data and noindex |
+| docs/release/ | Optional build with approved API links and shared /theme links |
+| api/preview/v1/ | Nine illustrative JSON files. Never use them as a production generation |
+| tools/ | Offline example creation, review export and checks. Keep outside web roots |
+| ops/ | Proposed Nginx configuration for private integration tests and eventual launch |
 
-The UI uses native HTML and CSS, including a keyboard-accessible topic finder and an ordinary index fallback. There is no browser JavaScript, server-side page rendering, account, external font or CDN. Pages do not request API data automatically. The sample JSON and OpenAPI files are ordinary links. The hostname in the cURL example is the future production address and remains closed.
+All served pages use HTML and CSS with local assets, native controls and system fonts. There is no JavaScript, framework, browser package, API call on page load, analytics embed or third-party font. All public page links use trailing slashes. Only the file-based review copy needs literal index filenames.
 
-## How the two hosts fit together
-
-| URL | Planned behavior after approval |
-| --- | --- |
-| api.moosematrix.com/ | Temporary redirect directly to https://docs.moosematrix.com/api/ |
-| api.moosematrix.com/docs and /docs/ | Permanent redirect to the same guide index. Known legacy guides go to the relevant new guide. |
-| api.moosematrix.com/v1/ | JSON index, also available as /v1/index.json |
-| /v1/advisories.json | Curated advisories, planned hourly |
-| /v1/economy.json | Economic series, planned monthly |
-| /v1/hn_topics.json | Optional discussion metadata, planned weekly |
-| /v1/attribution.json | Source, license and retrieval details |
-| /v1/openapi.json | OpenAPI 3.1 description with versioned JSON response schemas |
-
-The draft aliases retain the extensionless exporter paths plus /v1/economics.json and /v1/hn/topics.json. Only canonical files are listed. Unsupported paths return JSON errors. No search backend, live console, status endpoint, changelog or billing route is exposed by this V1 proposal.
-
-## Rebuild and test privately
-
-From the extracted project folder, a static preview requires no build. To rebuild after editing HTML or CSS, use a clean source folder and run the following commands.
+Run the following from the package root on a workstation. The HTML assembler uses shell utilities and awk. The optional tests and example tools use Python's standard library offline.
 
 ```sh
 sh docs/build.sh preview
@@ -41,27 +33,49 @@ python3 -B tools/check.py
 python3 -B tools/test_api.py -v
 ```
 
-The docs assembler uses ordinary shell utilities and awk. Python is used only offline for optional tools and tests. There are no package installs. To refresh the demonstration fixtures, run `python3 tools/prepare_api.py --preview /tmp/moose-api-sample` with a new output name, compare the files, then update api/preview/v1/ and rebuild the docs. Recreate the offline review folder separately if needed.
+To regenerate example files for comparison, run `python3 -B tools/prepare_api.py --preview /path/to/new-folder`. The tool accepts no live inputs. The official exporter and publication checks remain in moose-ai.
 
-## Connecting an approved snapshot later
+### Hosted theme test
 
-Keep the existing Moose Core collection, approval, leak checks, transfer and validation intact. The optional packager projects an already approved, immutable public generation into a **new, unpublished directory**. It reads only advisories.json, economy.json, attribution.json and the optional hn_topics.json. Never point it at raw databases or unreviewed uploads. It does not verify signatures, sanitize arbitrary strings or replace the existing publication controls.
+Build in a fresh checkout with `sh docs/build.sh staging` and run `python3 -B tools/check.py staging`. The resulting docs/staging/ contains example links and sends no requests to the data service on page load. Both private builds use noindex meta tags and Disallow in robots.txt. Configure the X-Robots-Tag response header on the private host too. These indexing controls do not restrict access. Retain the existing access restrictions.
+
+Use the Matrix V14 mm-theme-maps.conf once in the Nginx http context, followed by ops/docs-http.nginx.example. The server needs its existing TLS policy, certificate, access rules, limits and real root. Adapt ops/docs.nginx.example as a **separate** server in isolation. Its certificate include is a placeholder. Do not add these locations to a shared lock block. Substitute the private review origin in every redirect, and use an isolated test cookie domain in staging.
+
+Test /theme?set=dark&to=/api/, then Light and System. Expect a 303 back to the same clean page. System clears the shared theme cookie. Light and Dark set the existing Matrix cookie. Check that /theme.css varies by Cookie, uses private no-store and bypasses any CDN cache. Reuse one theme handler per site. Confirm unrelated origins receive no Matrix settings.
+
+### Future API routing
+
+| URL on api.moosematrix.com | Planned behavior after approval |
+| --- | --- |
+| / | 302 to https://docs.moosematrix.com/api/ |
+| /docs and /docs/ | 301 to the API overview |
+| /v1/ | JSON dataset index, backed by a private index filename |
+| /v1/advisories.json | Curated OSV counts and recent CISA KEV entries, hourly |
+| /v1/economy.json | Economic time series and revisions, monthly |
+| /v1/hn_topics.json | Optional weekly export with up to 50 recent discussions |
+| /v1/attribution.json | Source credits and notices |
+| /v1/openapi.json | Machine-readable API description |
+| /v1/status.json | Snapshot generation times |
+| /v1/changelog.json | Economy changes |
+| /v1/releases.json | Economy releases |
+
+Only the nine data paths in the table are public candidates. Keep database files, source, manifests and unpublished artifacts outside the served tree. The example API server block contents require ops/api-http.nginx.example in the http context. Preserve the existing edge policies, TLS, rate and connection limits, error handling and access restrictions. No alternate JSON routes, public search, credentials, pricing or payment flow are included.
+
+### Release rehearsal and launch checks
+
+After the official export passes the existing publication and integrity checks, give the builder an isolated approved generation with the public files under v1/. Never supply the sample folder. In a fresh checkout, run the following.
 
 ```sh
-python3 -B tools/prepare_api.py --validated /path/to/validated-generation /path/to/new-candidate
-sh docs/build.sh release /path/to/new-candidate
-python3 -B tools/check.py
+sh docs/build.sh release /path/to/approved-generation
+python3 -B tools/check.py release
 ```
 
-Review the result in isolation. An existing output directory is refused. The candidate is private by default. Only its v1/ subtree should be staged as read-only files beneath the API root with permissions appropriate for the server. Never expose the parent generation, internal manifests, search files, source checkout, or a writable directory. Stage the **complete** docs/public/ separately. Release builds must use a non-preview candidate. If the optional topics file is absent, the index and OpenAPI document omit it and the guide shows that the dataset is unavailable. Rebuild the docs when that availability changes.
+The assembler checks filenames, preview markers and route strings only. It never writes to the generation or replaces upstream validation. If the optional HN file is absent, the approved index and OpenAPI must both omit that path. The guide will show the feed as unavailable. Each staging or release build requires a fresh output folder. Review the generated docs/release/ privately before promotion.
 
-The generated index preserves path, schema and cadence and adds descriptive fields, guide URLs and UTC timing. expected_next is a schedule estimate from the snapshot generation time, not a guarantee of updated source data. On-change resources have no periodic deadline. Use per-record source dates for data age. Preserve notices and retrieval dates from the approved source records. The packager regenerates discovery and OpenAPI, rewrites attribution links to the shared docs and excludes the unreleased changelog link. Newly generated artifacts must receive a fresh integrity check, final public-content review and any required deployment manifest before promotion. Never replace files inside the original validated generation. Keep the existing strict field allowlists for incoming snapshots. The richer outbound index and OpenAPI format use a separate output contract.
+Verify the following on the intended server stack.
 
-## Launch checklist for Grok
+- Run nginx -t on the assembled configuration. Test GET, HEAD, 301 and 302 targets, conditional 304s, missing files, 405 with Allow, rate limits and the noindex header. Test clean directory URLs without redirect loops. Confirm only the listed API files are reachable and unsupported paths fail closed.
+- Compare actual fields, source credits, licenses, retrieval dates, refresh cadence and links against the approved generation. Confirm the optional dataset behavior and ensure that API discovery points to Docs. The preview OpenAPI schemas are illustrative.
+- Preserve the previous release for rollback. Keep public access, launch redirects and indexing disabled pending approval. The Nginx templates have not been run on the target host.
 
-1. Keep production locked. Check the prepared package against a private representative snapshot. Confirm real field types, notices, approved cadence, license terms and the optional HN data path. Preview examples use empty arrays. Their timestamps are fixed examples.
-2. Review ops/api-http.nginx.example and ops/api.nginx.example together. They replace draft API routes inside a dedicated test configuration. Keep existing TLS, rate and connection limits, HSTS, private access controls and other header policies. The maps go at http scope. Confirm header inheritance. Confirm the 429 retry hint against the final limits. The example allows simple GET and HEAD with no query parameters. Cross-origin scripts are outside this static docs workflow.
-3. On a private staging server, run nginx -t against the merged configuration before any reload. Verify the root redirect and legacy guide links, JSON content types and the six canonical files, both legacy dataset aliases, ETags and conditional GET, 404 for unpublished files, 405 with Allow for other methods, and 429 with Retry-After using a test fixture. Confirm that an absent optional feed does not break the other endpoints. The examples have not been run on the production server.
-4. Verify /api/ at phone and desktop widths with scripting disabled. Check the OpenAPI, errors and attribution links. Preserve the last known good release. Public traffic, DNS, indexing and redirects require a separate launch decision.
-
-References include the [OpenAPI 3.1 specification](https://spec.openapis.org/oas/v3.1.0.html), [Nginx core directives](https://nginx.org/en/docs/http/ngx_http_core_module.html) and [Nginx redirects](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html).
+Reference material includes the [OpenAPI specification](https://spec.openapis.org/oas/v3.1.0.html), [Nginx core directives](https://nginx.org/en/docs/http/ngx_http_core_module.html) and [Nginx redirects](https://nginx.org/en/docs/http/ngx_http_rewrite_module.html).

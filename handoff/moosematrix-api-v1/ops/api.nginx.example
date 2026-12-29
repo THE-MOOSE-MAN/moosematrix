@@ -13,14 +13,14 @@ if_modified_since exact;
 
 # A /v1/ snapshot is identical for all clients. Keep long-lived policy
 # headers at server level, including the existing HSTS settings if applicable.
+add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
 add_header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
 add_header X-Content-Type-Options nosniff always;
 add_header Referrer-Policy "no-referrer" always;
 add_header X-Robots-Tag "noindex" always;
 add_header Cache-Control "no-cache" always;
-# Load the accompanying maps in http{} before using these two variables.
+# Load the companion map in http{} before using this variable.
 add_header Allow $moose_api_allow always;
-add_header Retry-After $moose_api_retry always;
 
 if ($request_method !~ ^(GET|HEAD)$) { return 405; }
 if ($is_args) { return 404; }
@@ -37,20 +37,11 @@ location ~ ^/docs/(rate-limits|errors)/?$ {
 location /docs/ { return 301 https://docs.moosematrix.com/api/; }
 
 # Canonical data paths. Exact file lookup only. Missing feeds keep a 404.
-location = /v1 { return 301 /v1/; }
 location = /v1/ { try_files /v1/index.json =404; }
-location ~ ^/v1/(index|advisories|economy|hn_topics|attribution|openapi)[.]json$ {
+location ~ ^/v1/(advisories|economy|hn_topics|attribution|openapi|status|changelog|releases)[.]json$ {
     try_files $uri =404;
 }
 
-# Older discovery files used extensionless paths. Keep compatibility with
-# those and the first design brief, without sending a client to another host.
-location = /v1/advisories { try_files /v1/advisories.json =404; }
-location = /v1/attribution { try_files /v1/attribution.json =404; }
-location = /v1/economy { try_files /v1/economy.json =404; }
-location = /v1/hn_topics { try_files /v1/hn_topics.json =404; }
-location = /v1/economics.json { try_files /v1/economy.json =404; }
-location = /v1/hn/topics.json { try_files /v1/hn_topics.json =404; }
 location / { return 404; }
 
 error_page 404 = @missing;
