@@ -1,0 +1,12 @@
+{
+  "schema": "advisories/v1",
+  "generated": "2026-12-01T12:00:00Z",
+  "window_days": 7,
+  "kev_recent": [],
+  "osv_counts": [],
+  "attribution": [
+    "Example only. No source records."
+  ],
+  "attribution_url": "https://docs.moosematrix.com/api/attribution/",
+  "preview": true
+}

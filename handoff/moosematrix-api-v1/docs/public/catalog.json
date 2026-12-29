@@ -1,0 +1,17 @@
+{"version":1,"pages":[
+  {"title":"Documentation","url":"https://docs.moosematrix.com/","description":"Explore Moose Matrix app guides and public data API examples. Trace a function call or learn to read a JSON response."},
+  {"title":"Find a topic","url":"https://docs.moosematrix.com/topics/","description":"Browse every guide by task or use Find in your browser to locate a topic."},
+  {"title":"App guides","url":"https://docs.moosematrix.com/apps/","description":"Walk through Stack Visualizer, Byte Lens and Moose Money."},
+  {"title":"Trace a function call","url":"https://docs.moosematrix.com/apps/stack-visualizer/","description":"Start a three-step Stack Visualizer walkthrough and follow the call from main to double."},
+  {"title":"Inspect a stack frame","url":"https://docs.moosematrix.com/apps/stack-visualizer/inspect/","description":"See where the argument lives while the function runs and its caller waits."},
+  {"title":"Return a value","url":"https://docs.moosematrix.com/apps/stack-visualizer/return/","description":"Watch the active frame leave the stack and trace the result back to main."},
+  {"title":"Byte Lens","url":"https://docs.moosematrix.com/apps/byte-lens/","description":"Flip the high bit of an eight-bit number and compare signed and unsigned values."},
+  {"title":"M2 · Moose Money","url":"https://docs.moosematrix.com/apps/moose-money/","description":"Use the personal finance calculators to compare two scenarios without sharing personal information."},
+  {"title":"Public data API","url":"https://docs.moosematrix.com/api/","description":"Browse Moose Matrix JSON datasets, update schedules, request examples and machine-readable API documentation."},
+  {"title":"Advisories","url":"https://docs.moosematrix.com/api/advisories/","description":"Make your first request and read curated advisory counts and recent CISA KEV entries."},
+  {"title":"Economy","url":"https://docs.moosematrix.com/api/economy/","description":"Understand a series, its observations, units, retrieval dates and revisions."},
+  {"title":"Hacker News topics","url":"https://docs.moosematrix.com/api/hn-topics/","description":"Read weekly topic counts and discussion metadata from Hacker News."},
+  {"title":"Handle request errors","url":"https://docs.moosematrix.com/api/errors/","description":"Check the request method and path, back off after a rate limit and distinguish missing from empty data."},
+  {"title":"Sources and attribution","url":"https://docs.moosematrix.com/api/attribution/","description":"Look up data sources, reuse notices and retrieval dates for the public datasets."},
+  {"title":"OpenAPI","url":"https://docs.moosematrix.com/api/openapi/","description":"Locate the API description and map its operations to the dataset guides."}
+]}

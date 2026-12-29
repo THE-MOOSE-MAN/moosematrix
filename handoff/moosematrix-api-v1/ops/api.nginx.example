@@ -1,0 +1,61 @@
+# REVIEW ONLY. Use in the dedicated API HTTPS server after launch approval.
+# Keep the existing locked host unchanged until then. This is a replacement
+# for draft API routes, not an extra include alongside overlapping locations.
+# Keep the site's own TLS, privacy logs, rate/connection limits, headers and
+# any separate ACME challenge handling. Do not mount the entire export here.
+root /srv/moose-api-public/current;
+autoindex off;
+server_tokens off;
+default_type application/json;
+types { application/json json; }
+etag on;
+if_modified_since exact;
+
+# A /v1/ snapshot is identical for all clients. Keep long-lived policy
+# headers at server level, including the existing HSTS settings if applicable.
+add_header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" always;
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy "no-referrer" always;
+add_header X-Robots-Tag "noindex" always;
+add_header Cache-Control "no-cache" always;
+# Load the accompanying maps in http{} before using these two variables.
+add_header Allow $moose_api_allow always;
+add_header Retry-After $moose_api_retry always;
+
+if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+if ($is_args) { return 404; }
+
+location = / { return 302 https://docs.moosematrix.com/api/; }
+location = /docs { return 301 https://docs.moosematrix.com/api/; }
+location = /docs/ { return 301 https://docs.moosematrix.com/api/; }
+location ~ ^/docs/(advisories|economy|attribution|openapi|hn-topics)/?$ {
+    return 301 https://docs.moosematrix.com/api/$1/;
+}
+location ~ ^/docs/(rate-limits|errors)/?$ {
+    return 301 https://docs.moosematrix.com/api/errors/;
+}
+location /docs/ { return 301 https://docs.moosematrix.com/api/; }
+
+# Canonical data paths. Exact file lookup only. Missing feeds keep a 404.
+location = /v1 { return 301 /v1/; }
+location = /v1/ { try_files /v1/index.json =404; }
+location ~ ^/v1/(index|advisories|economy|hn_topics|attribution|openapi)[.]json$ {
+    try_files $uri =404;
+}
+
+# Older discovery files used extensionless paths. Keep compatibility with
+# those and the first design brief, without sending a client to another host.
+location = /v1/advisories { try_files /v1/advisories.json =404; }
+location = /v1/attribution { try_files /v1/attribution.json =404; }
+location = /v1/economy { try_files /v1/economy.json =404; }
+location = /v1/hn_topics { try_files /v1/hn_topics.json =404; }
+location = /v1/economics.json { try_files /v1/economy.json =404; }
+location = /v1/hn/topics.json { try_files /v1/hn_topics.json =404; }
+location / { return 404; }
+
+error_page 404 = @missing;
+error_page 405 = @wrong_method;
+error_page 429 = @slow_down;
+location @missing { return 404 '{"error":"not_found"}'; }
+location @wrong_method { return 405 '{"error":"method_not_allowed"}'; }
+location @slow_down { return 429 '{"error":"rate_limited"}'; }

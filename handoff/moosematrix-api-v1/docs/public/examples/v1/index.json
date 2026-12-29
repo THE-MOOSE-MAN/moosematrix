@@ -1,0 +1,53 @@
+{
+  "schema": "index/v1",
+  "generated": "2026-12-01T12:00:00Z",
+  "preview": true,
+  "docs": "https://docs.moosematrix.com/api/",
+  "attribution_url": "/v1/attribution.json",
+  "endpoints": [
+    {
+      "path": "/v1/advisories.json",
+      "schema": "advisories/v1",
+      "description": "Curated OSV counts and recent CISA KEV entries.",
+      "docs": "https://docs.moosematrix.com/api/advisories/",
+      "cadence": "hourly",
+      "generated": "2026-12-01T12:00:00Z",
+      "expected_next": "2026-12-01T13:00:00Z"
+    },
+    {
+      "path": "/v1/economy.json",
+      "schema": "economy/v1",
+      "description": "Economic series and revised observations.",
+      "docs": "https://docs.moosematrix.com/api/economy/",
+      "cadence": "monthly",
+      "generated": "2026-12-01T12:00:00Z",
+      "expected_next": "2027-01-01T12:00:00Z"
+    },
+    {
+      "path": "/v1/hn_topics.json",
+      "schema": "hn-topics/v1",
+      "description": "Hacker News topic counts and discussion metadata.",
+      "docs": "https://docs.moosematrix.com/api/hn-topics/",
+      "cadence": "weekly",
+      "generated": "2026-12-01T12:00:00Z",
+      "expected_next": "2026-12-08T12:00:00Z"
+    },
+    {
+      "path": "/v1/attribution.json",
+      "schema": "attribution/v1",
+      "description": "Source credits, license terms and retrieval dates.",
+      "docs": "https://docs.moosematrix.com/api/attribution/",
+      "cadence": "on_change",
+      "generated": "2026-12-01T12:00:00Z",
+      "expected_next": null
+    },
+    {
+      "path": "/v1/openapi.json",
+      "schema": "openapi/v1",
+      "cadence": "on_change",
+      "docs": "https://docs.moosematrix.com/api/openapi/",
+      "description": "OpenAPI 3.1 description of this release."
+    }
+  ],
+  "freshness": "Expected times are estimates based on file generation. Check source dates separately."
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Return a value · Moose Matrix Docs</title>
+  <meta name="description" content="Watch the active frame leave the stack and trace the result back to main.">
+  <link rel="canonical" href="https://docs.moosematrix.com/apps/stack-visualizer/return/">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+  <link rel="stylesheet" href="/assets/docs.css">
+  <link rel="alternate" type="application/json" title="Documentation catalog" href="/catalog.json">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="0" height="0">
+  <defs>
+    <path id="i-home" d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/>
+    <path id="i-stack" d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+    <g id="i-byte"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></g>
+    <g id="i-money"><ellipse cx="8" cy="12" rx="6" ry="2.5"/><path d="M2 12v7a6 2.5 0 0 0 12 0v-7M2 15.5a6 2.5 0 0 0 12 0M10 8V5a6 2.5 0 1 0 12 0v10a6 2.5 0 0 1-5.5 2.5M16 11a6 2.5 0 0 0 6-2.5M16 14.5a6 2.5 0 0 0 6-2.5"/></g>
+    <path id="i-shield" d="M12 2c4 3 7 3.6 9 4 0 9-3 13-9 16-6-3-9-7-9-16 2-.4 5-1 9-4Z"/>
+    <path id="i-economy" d="M4 20v-5m5.3 5V9m5.4 11V4M20 20V7"/>
+    <g id="i-news"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h4v4H6zm8 0h4m-4 4h4M6 16h12"/></g>
+    <path id="i-leaf" d="M5 19C-1 6 10 4 21 2c0 11-3 20-16 17Zm-2 3 12-12"/>
+    <path id="i-file" d="M14 2H5v20h14V7zM14 2v6h5M9 12h6m-6 4h5"/>
+    <path id="i-terminal" d="m5 6 6 6-6 6m7 0h8"/>
+    <path id="i-code" d="m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18"/>
+    <path id="i-warn" d="M10.4 4a1.85 1.85 0 0 1 3.2 0l8.1 14a1.85 1.85 0 0 1-1.6 2.8H3.9A1.85 1.85 0 0 1 2.3 18ZM12 10v4m0 3v.1"/>
+    <path id="i-arrow" d="M3 12h18m-7-7 7 7-7 7"/>
+    <path id="i-back" d="M21 12H3m7-7-7 7 7 7"/>
+    <path id="i-next" d="m9 5 7 7-7 7"/>
+    <path id="i-out" d="M5 19 19 5M6 5h13v13"/>
+    <path id="i-enter" d="M21 5v6a3 3 0 0 1-3 3H3m5-5-5 5 5 5"/>
+    <path id="i-menu" d="M3 5h18M3 12h18M3 19h18"/>
+    <path id="i-close" d="M5 5l14 14M5 19 19 5"/>
+    <g id="i-search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></g>
+    <g id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></g>
+    <path id="i-book" d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/>
+  </defs>
+</svg>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Moose Matrix Docs home"><img alt="" src="/assets/brand.svg" width="32" height="32">Moose Matrix <span aria-hidden="true">/</span><b>Docs</b></a>
+    <button type="button" class="find invoke" popovertarget="finder" aria-label="Find a topic"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-search"></use></svg><span>Find a topic</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></button>
+    <a class="find fallback" href="/topics/" aria-label="Find a topic"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-search"></use></svg><span>Find a topic</span><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <nav class="external" aria-label="Other sites">
+      <a href="https://github.com/THE-MOOSE-MAN">GitHub <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+      <a href="https://moosematrix.com/">Main site <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a>
+    </nav>
+    <details class="mobile">
+      <summary aria-label="Documentation menu"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-menu"></use></svg><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></summary>
+      <div class="drawer">
+        <nav class="contents" aria-label="Documentation">
+  <a href="/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-home"></use></svg>Overview</a>
+  <a class="group" href="/apps/">App guides</a>
+  <a href="/apps/stack-visualizer/" aria-current="location"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-stack"></use></svg>Stack Visualizer</a>
+  <a href="/apps/byte-lens/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-byte"></use></svg>Byte Lens</a>
+  <a href="/apps/moose-money/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-money"></use></svg>Moose Money</a>
+  <a class="group" href="/api/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-code"></use></svg>API reference</a>
+  <a href="/api/advisories/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>Advisories</a>
+  <a href="/api/economy/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-economy"></use></svg>Economy</a>
+  <a href="/api/hn-topics/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-news"></use></svg>Hacker News topics</a>
+  <span class="group">Resources</span>
+  <a href="/api/errors/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-warn"></use></svg>Request errors</a>
+  <a href="/api/attribution/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-leaf"></use></svg>Attribution</a>
+  <a href="/api/openapi/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-file"></use></svg>OpenAPI</a>
+</nav>
+        <a class="all" href="/topics/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-book"></use></svg>All topics</a>
+        <div class="sites"><a href="https://github.com/THE-MOOSE-MAN">GitHub <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a><a href="https://moosematrix.com/">Main site <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></div>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="shell">
+  <aside class="rail">
+    <nav class="contents" aria-label="Documentation">
+  <a href="/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-home"></use></svg>Overview</a>
+  <a class="group" href="/apps/">App guides</a>
+  <a href="/apps/stack-visualizer/" aria-current="location"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-stack"></use></svg>Stack Visualizer</a>
+  <a href="/apps/byte-lens/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-byte"></use></svg>Byte Lens</a>
+  <a href="/apps/moose-money/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-money"></use></svg>Moose Money</a>
+  <a class="group" href="/api/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-code"></use></svg>API reference</a>
+  <a href="/api/advisories/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-shield"></use></svg>Advisories</a>
+  <a href="/api/economy/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-economy"></use></svg>Economy</a>
+  <a href="/api/hn-topics/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-news"></use></svg>Hacker News topics</a>
+  <span class="group">Resources</span>
+  <a href="/api/errors/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-warn"></use></svg>Request errors</a>
+  <a href="/api/attribution/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-leaf"></use></svg>Attribution</a>
+  <a href="/api/openapi/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-file"></use></svg>OpenAPI</a>
+</nav>
+  </aside>
+  <main tabindex="-1" id="content">
+    <div class="lesson">
+  <div>
+    <nav class="crumb" aria-label="Breadcrumb"><a href="/apps/">App guides</a><span>/</span><a href="/apps/stack-visualizer/">Stack Visualizer</a></nav>
+    <h1>Trace a function call</h1>
+    <p class="lead">See what happens when <code>main</code> calls <code>double(7)</code>.</p>
+    <nav class="steps" aria-label="Trace steps">
+      <a href="/apps/stack-visualizer/"><span>1</span>Call</a>
+      <a href="/apps/stack-visualizer/inspect/"><span>2</span>Inspect</a>
+      <a href="/apps/stack-visualizer/return/" aria-current="step"><span>3</span>Return</a>
+    </nav>
+    <h2>Return a value</h2>
+<p>The function returns <code>14</code>. Its frame leaves the stack and <code>main</code> resumes.</p>
+<figure class="diagram" aria-label="After the call">
+  <div><code class="value">14</code><span>Return value</span></div>
+  <div><code class="active">main</code><span>Active frame</span></div>
+</figure>
+<p class="result"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-enter"></use></svg><span>The call is complete. <a href="https://apps.moosematrix.com/stack.html">Try Stack Visualizer <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-out"></use></svg></a></span></p>
+<nav class="pager" aria-label="Continue reading">
+  <a rel="prev" href="/apps/stack-visualizer/inspect/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-back"></use></svg>Inspect a stack frame</a>
+  <a href="/api/advisories/">Advisories API<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></a>
+</nav>
+  </div>
+  <nav class="toc" aria-label="Stack Visualizer sections">
+    <strong>In this guide</strong>
+    <a href="/apps/stack-visualizer/">Call a function</a>
+    <a href="/apps/stack-visualizer/inspect/">Inspect a stack frame</a>
+    <a href="/apps/stack-visualizer/return/" aria-current="step">Return a value</a>
+  </nav>
+</div>
+  </main>
+</div>
+<div popover="auto" id="finder" role="dialog" aria-labelledby="find-title">
+  <div class="find-head"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-search"></use></svg><h2 id="find-title">Find a topic</h2><button type="button" popovertarget="finder" popovertargetaction="hide" aria-label="Close topic finder"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-close"></use></svg></button></div>
+  <div class="suggestions">
+    <h3>App guides</h3>
+    <a href="/apps/stack-visualizer/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-stack"></use></svg>Trace a function call<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <a href="/apps/byte-lens/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-byte"></use></svg>Compare signed and unsigned bytes<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <a href="/apps/moose-money/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-money"></use></svg>Compare savings scenarios<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <h3>API reference</h3>
+    <a href="/api/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-book"></use></svg>Browse datasets<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <a href="/api/advisories/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-terminal"></use></svg>Make your first request<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <a href="/api/advisories/#response"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-code"></use></svg>Read the JSON response<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+    <a href="/api/errors/"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-warn"></use></svg>Handle request errors<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-next"></use></svg></a>
+  </div>
+  <a class="find-all" href="/topics/">Browse all topics <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></a>
+</div>
+</body>
+</html>

@@ -1,0 +1,860 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Moose Matrix Public Data API (example)",
+    "version": "1.0.0",
+    "description": "Illustrative files only. Read-only data. Keep source credits and notices with each record."
+  },
+  "servers": [
+    {
+      "url": "https://api.moosematrix.com"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://docs.moosematrix.com/api/"
+  },
+  "paths": {
+    "/v1/": {
+      "get": {
+        "summary": "Available snapshots and their update schedules.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/"
+        },
+        "responses": {
+          "200": {
+            "description": "Available snapshots and their update schedules.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Index"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/advisories.json": {
+      "get": {
+        "summary": "Curated OSV counts and recent CISA KEV entries.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/advisories/"
+        },
+        "responses": {
+          "200": {
+            "description": "Curated OSV counts and recent CISA KEV entries.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Advisories"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/economy.json": {
+      "get": {
+        "summary": "Economic series and revised observations.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/economy/"
+        },
+        "responses": {
+          "200": {
+            "description": "Economic series and revised observations.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Economy"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/hn_topics.json": {
+      "get": {
+        "summary": "Hacker News topic counts and discussion metadata.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/hn-topics/"
+        },
+        "responses": {
+          "200": {
+            "description": "Hacker News topic counts and discussion metadata.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Topics"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attribution.json": {
+      "get": {
+        "summary": "Source credits, license terms and retrieval dates.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/attribution/"
+        },
+        "responses": {
+          "200": {
+            "description": "Source credits, license terms and retrieval dates.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attribution"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1 description of this release.",
+        "externalDocs": {
+          "url": "https://docs.moosematrix.com/api/openapi/"
+        },
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 description of this release.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenAPI"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Cached response is still current."
+          },
+          "404": {
+            "description": "No such snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Use GET or HEAD",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Retry later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Index": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "docs": {
+            "type": "string"
+          },
+          "attribution_url": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "boolean"
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Endpoint"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "docs",
+          "endpoints",
+          "preview"
+        ]
+      },
+      "Endpoint": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "schema": {
+            "type": "string"
+          },
+          "cadence": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "docs": {
+            "type": "string"
+          },
+          "expected_next": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "path",
+          "schema",
+          "cadence",
+          "description",
+          "docs"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "OpenAPI": {
+        "type": "object",
+        "properties": {
+          "openapi": {
+            "type": "string"
+          },
+          "info": {
+            "type": "object"
+          },
+          "paths": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "openapi",
+          "info",
+          "paths"
+        ]
+      },
+      "Advisories": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "window_days": {
+            "type": "integer"
+          },
+          "kev_recent": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KEV"
+            }
+          },
+          "osv_counts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Count"
+            }
+          },
+          "attribution_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "window_days",
+          "kev_recent",
+          "osv_counts"
+        ]
+      },
+      "KEV": {
+        "type": "object",
+        "properties": {
+          "cve": {
+            "type": "string"
+          },
+          "vendor": {
+            "type": "string"
+          },
+          "product": {
+            "type": "string"
+          },
+          "date_added": {
+            "type": "string"
+          },
+          "ransomware": {
+            "type": [
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution_id": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "Count": {
+        "type": "object",
+        "properties": {
+          "ecosystem": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "source": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution_id": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "Economy": {
+        "type": "object",
+        "properties": {
+          "schema_version": {
+            "type": "integer"
+          },
+          "dataset": {
+            "type": "string"
+          },
+          "release_tier": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attribution_url": {
+            "type": "string"
+          },
+          "changelog_url": {
+            "type": "string"
+          },
+          "series": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Series"
+            }
+          }
+        },
+        "required": [
+          "schema_version",
+          "dataset",
+          "release_tier",
+          "generated",
+          "series"
+        ]
+      },
+      "Series": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "dataset_id": {
+            "type": "string"
+          },
+          "series_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "period_type": {
+            "type": "string"
+          },
+          "units": {
+            "type": "string"
+          },
+          "seasonal_adj": {
+            "type": [
+              "string",
+              "boolean",
+              "null"
+            ]
+          },
+          "license_id": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Observation"
+            }
+          },
+          "derived": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Derived"
+            }
+          }
+        },
+        "required": []
+      },
+      "Observation": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "as_of": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vintage_no": {
+            "type": "integer"
+          },
+          "revision_flag": {
+            "type": [
+              "string",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": []
+      },
+      "Derived": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string"
+          },
+          "derived_by": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "Topics": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "week_start": {
+            "type": "string"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Topic"
+            }
+          },
+          "discussions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Discussion"
+            }
+          },
+          "attribution_url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "week_start",
+          "topics",
+          "discussions"
+        ]
+      },
+      "Topic": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "stories": {
+            "type": "integer"
+          },
+          "points_total": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "Discussion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "comments": {
+            "type": "integer"
+          },
+          "discussion_url": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "Attribution": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string"
+          },
+          "generated": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Source"
+            }
+          }
+        },
+        "required": [
+          "schema",
+          "generated",
+          "sources"
+        ]
+      },
+      "Source": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "license_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notices": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retrieved": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "string"
+          },
+          "license_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": []
+      }
+    }
+  }
+}

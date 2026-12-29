@@ -1,0 +1,44 @@
+<nav class="crumb" aria-label="Breadcrumb"><a href="/api/">API reference</a><span>/</span>Advisories</nav>
+<h1>Advisories</h1>
+<p class="lead">Read curated security advisories from OSV and CISA KEV.</p>
+<div class="method"><b>GET</b><code>/v1/advisories.json</code></div>
+<div class="reference">
+  <section class="start">
+    <h2>Make your first request</h2>
+    <p>{{first-call}}</p>
+  </section>
+  <div class="terminal">
+    <h3>Request <span>cURL</span></h3>
+    <pre aria-label="Example cURL command" tabindex="0"><code><em>curl</em> https://api.moosematrix.com/<wbr>v1/<wbr>advisories.json</code></pre>
+    <h3 id="response">Example response <span>JSON</span></h3>
+    <pre tabindex="0" aria-label="Illustrative JSON excerpt"><code>{
+  <b>"schema"</b>: <i>"advisories/v1"</i>,
+  <b>"generated"</b>: <i>"2026-12-01T12:00:00Z"</i>,
+  <b>"window_days"</b>: <strong>7</strong>,
+  <b>"kev_recent"</b>: [],
+  <b>"osv_counts"</b>: []
+}</code></pre>
+  </div>
+  <div class="fields">
+    <h2>Response fields</h2>
+    <table>
+      <thead><tr><th scope="col">Field</th><th scope="col">Type</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><code>schema</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>generated</code></th><td>string</td></tr>
+        <tr><th scope="row"><code>window_days</code></th><td>integer</td></tr>
+        <tr><th scope="row"><code>kev_recent</code></th><td>array</td></tr>
+        <tr><th scope="row"><code>osv_counts</code></th><td>array</td></tr>
+      </tbody>
+    </table>
+    <a class="inline" href="/api/errors/">Handle request errors {{i:arrow}}</a>
+  </div>
+</div>
+<details class="extra">
+  <summary>Read the snapshot and check its age</summary>
+  <p>Check <code>schema</code> before parsing. Compare <code>generated</code> with the expected hourly schedule. The example covers seven days. An empty array means the snapshot lists no matching entries in that group.</p>
+  <p><code>kev_recent</code> lists recent additions to the CISA Known Exploited Vulnerabilities catalog. <code>osv_counts</code> groups public OSV records by ecosystem, severity and source. These counts are <strong>Moose Matrix-derived</strong>.</p>
+  <p>The excerpt omits <code>attribution</code> and <code>attribution_url</code>. Keep the full notices, source IDs and licenses with the records.</p>
+</details>
+{{advisory-credit}}
+<nav class="pager" aria-label="Continue reading"><a href="/api/">{{i:back}}API reference</a><a href="/api/attribution/">Sources and attribution{{i:arrow}}</a></nav>

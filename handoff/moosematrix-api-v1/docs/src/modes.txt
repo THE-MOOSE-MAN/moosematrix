@@ -1,0 +1,9 @@
+preview-note|<p class="preview-note">Sample data only. Refresh schedules are planned.</p>|
+data-root|/examples/v1/|https://api.moosematrix.com/v1/
+index-file|index.json|
+index-label|View sample index|View JSON index
+openapi-note|<p class="note">{{i:info}}<span>Preview only. Explore the sample files below. The API address is reserved for launch.</span></p>|<p>Use the OpenAPI document to explore the read-only operations.</p>
+first-call|API access is in preview. Open the <a href="/examples/v1/advisories.json">sample JSON</a> now or use the cURL command after launch.|Run the cURL command or open the <a href="https://api.moosematrix.com/v1/advisories.json">advisories JSON</a> directly.
+economy-start|API preview. Start with the <a href="/examples/v1/economy.json">sample JSON</a>.|Open the <a href="https://api.moosematrix.com/v1/economy.json">economy JSON</a>.
+topics-start|API preview. Open the <a href="/examples/v1/hn_topics.json">sample JSON</a>.|Read the <a href="https://api.moosematrix.com/v1/hn_topics.json">Hacker News topics JSON</a> for this week.
+forbidden|The preview is closed. Use the sample JSON in each guide.|Check whether this dataset is public before trying again.

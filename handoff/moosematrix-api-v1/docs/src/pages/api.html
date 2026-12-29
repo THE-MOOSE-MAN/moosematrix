@@ -1,0 +1,46 @@
+<header class="api-head">
+  <h1>Public data API <span>v1</span></h1>
+  <p class="lead">Read-only JSON snapshots from Moose Matrix.</p>
+</header>
+<section class="terminal first-call" aria-labelledby="first-request">
+  <h2 id="first-request">First request <span>cURL</span></h2>
+  <pre aria-label="Request the dataset index" tabindex="0"><code><em>curl</em> https://api.moosematrix.com/<wbr>v1/</code></pre>
+</section>
+<section aria-labelledby="datasets" class="datasets">
+  <div class="row-title">
+    <h2 id="datasets">Datasets</h2>
+    <a href="{{data-root}}{{index-file}}">{{index-label}} {{i:out}}</a>
+  </div>
+  {{preview-note}}
+  <ul class="datasets-list">
+    <li>
+      <a href="/api/advisories/">
+        {{i:shield}}
+        <span class="about"><strong>Advisories</strong>OSV counts and recent CISA KEV entries</span>
+        <span class="cadence">Hourly</span>
+        <span class="guide">Guide {{i:arrow}}</span>
+      </a>
+    </li>
+    <li>
+      <a href="/api/economy/">
+        {{i:economy}}
+        <span class="about"><strong>Economy</strong>Economic series and revisions</span>
+        <span class="cadence">Monthly</span>
+        <span class="guide">Guide {{i:arrow}}</span>
+      </a>
+    </li>
+    <li>
+      <a href="/api/hn-topics/">
+        {{i:news}}
+        <span class="about"><strong>Hacker News topics</strong>Topic counts and discussion metadata</span>
+        <span class="cadence">{{hn-schedule}}</span>
+        <span class="guide">Guide {{i:arrow}}</span>
+      </a>
+    </li>
+  </ul>
+</section>
+<nav class="api-resources" aria-label="API resources">
+  <a href="/api/openapi/">{{i:file}}OpenAPI</a>
+  <a href="/api/errors/">{{i:warn}}Request errors</a>
+  <a href="/api/attribution/">{{i:leaf}}Attribution</a>
+</nav>

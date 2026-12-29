@@ -1,0 +1,11 @@
+# Placement in the Nginx http context, outside all server blocks.
+# These variables are used by the API server to add the two error headers
+# without replacing inherited policies inside the named error locations.
+map $status $moose_api_allow {
+    default "";
+    405 "GET, HEAD";
+}
+map $status $moose_api_retry {
+    default "";
+    429 "2";
+}
