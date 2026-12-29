@@ -36,10 +36,10 @@ const DOORS: Door[] = [
   },
   {
     name: "Moo$e Money",
-    href: "https://m2.moosematrix.com",
-    subdomain: "m2.moosematrix.com",
-    desc: "Free TSP and deployment savings calculators on Moo$e Money.",
-    status: "Beta",
+    href: "/builds",
+    subdomain: "coming soon",
+    desc: "Free TSP and deployment savings calculators. Coming soon.",
+    status: "Coming soon",
     focus: ["Moo$e Money", "Calculators"],
   },
   {

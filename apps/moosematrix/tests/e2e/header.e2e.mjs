@@ -10,7 +10,7 @@ const tools = process.env.MMX_AUDIT_TOOLS || "/workspace/tools/audit";
 const puppeteer = createRequire(tools + "/package.json")("puppeteer-core");
 const base = (process.env.MMX_BASE_URL || process.argv.slice(2).find((a) => /^https?:/.test(a)) || "").replace(/\/$/, "");
 if (!base) throw new Error("usage: header.e2e.mjs <base-url>");
-const NAV = ["Research", "Moose Mumbles", "Moo$e Money", "Shop", "About"];
+const NAV = ["Research", "Moose Mumbles", "Shop", "About"];
 
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME || "/usr/bin/google-chrome", args: ["--no-sandbox"], headless: "new" });
 after(() => browser.close());
