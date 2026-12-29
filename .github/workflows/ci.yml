@@ -37,6 +37,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+      - name: Privacy scan self-test
+        run: node --test .github/ci-tools/privacy-scan/scan.test.mjs
       - name: Privacy scan
         env:
           REGISTRY_DENYLIST: ${{ secrets.REGISTRY_DENYLIST }}
@@ -49,5 +51,6 @@ jobs:
           fi
           printf '%s' "$REGISTRY_DENYLIST" > "$RUNNER_TEMP/denylist"
           unset REGISTRY_DENYLIST
-          python3 scripts/privacy_scan.py "$RUNNER_TEMP/denylist"
+          node .github/ci-tools/privacy-scan/mask.mjs "$RUNNER_TEMP/denylist"
+          node .github/ci-tools/privacy-scan/scan.mjs --terms "$RUNNER_TEMP/denylist" --tree .
           rm -f "$RUNNER_TEMP/denylist"
