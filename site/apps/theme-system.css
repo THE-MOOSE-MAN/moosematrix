@@ -1,0 +1,2 @@
+/* Default /theme.css: follow the device setting. */
+.theme-choice a[href*="set=system"] {font-weight:700;text-decoration:underline}

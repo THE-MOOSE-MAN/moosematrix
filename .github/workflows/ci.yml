@@ -17,5 +17,37 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check shipped HTML and CSS
         run: python3 tests/check_site.py
+      - name: IP leak check
+        run: python3 scripts/check_ips.py .
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  privacy-scan:
+    name: Privacy scan (advisory)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Privacy scan
+        env:
+          REGISTRY_DENYLIST: ${{ secrets.REGISTRY_DENYLIST }}
+        run: |
+          set +x
+          umask 077
+          if [ -z "${REGISTRY_DENYLIST//[[:space:],]/}" ]; then
+            echo "DENYLIST NOT RUN – secret missing"
+            exit 1
+          fi
+          printf '%s' "$REGISTRY_DENYLIST" > "$RUNNER_TEMP/denylist"
+          unset REGISTRY_DENYLIST
+          python3 scripts/privacy_scan.py "$RUNNER_TEMP/denylist"
+          rm -f "$RUNNER_TEMP/denylist"

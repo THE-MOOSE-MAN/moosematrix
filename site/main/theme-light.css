@@ -1,0 +1,9 @@
+/* Forced light theme. Loaded as /theme.css when theme=light. */
+:root {
+  color-scheme: only light;
+  --page:#fffefa;--canvas:#f6f5ee;--soft:#eef3ea;--rule:#d8e0d7;
+  --ink:#112d25;--text:#35493f;--dim:#52665d;--brand:#175640;--accent:#bc481e;
+}
+.summit img {mix-blend-mode:multiply;border-radius:0;background:transparent}
+.opening img {filter:none;mix-blend-mode:multiply}
+.theme-choice a[href*="set=light"] {font-weight:700;text-decoration:underline}

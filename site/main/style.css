@@ -438,3 +438,14 @@ footer a:hover {text-decoration:underline}
 .stamp img{width:79%}
 .goods>.app-link{max-width:100%;flex-wrap:wrap}
 #practice{scroll-margin-top:5rem}
+
+/* Shared no-JS theme control. Active state is marked by /theme.css. */
+.cookies { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; }
+.cookies th, .cookies td { border: 1px solid var(--rule); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+.theme-choice { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .65rem var(--gutter, 1rem); }
+.theme-choice a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .35rem .7rem; border: 1px solid var(--rule, #d9e1dc); border-radius: .45rem; color: var(--ink, inherit); background: var(--page, transparent); font-size: .92rem; }
+.theme-choice a:focus-visible { outline: 2px solid var(--brand, #164e3c); outline-offset: 3px; }
+@media (max-width: 360px) {
+  .theme-choice { margin-inline: .75rem; }
+  .theme-choice a { flex: 1 1 5.5rem; }
+}

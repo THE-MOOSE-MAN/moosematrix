@@ -16,6 +16,9 @@ HOSTS = {
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>", re.I)
 BLANK_RE = re.compile(r"""target\s*=\s*(['"]?)_blank\1""", re.I)
+HANDLER_RE = re.compile(r"""\son[a-z]+\s*=""", re.I)
+JS_URL_RE = re.compile(r"""(?:href|src|action)\s*=\s*['"]\s*javascript:""", re.I)
+MIXED_RE = re.compile(r"""(?:href|src|poster)\s*=\s*['"]http://""", re.I)
 HREF_RE = re.compile(r"""\b(?:href|src|poster)\s*=\s*['"]([^'"]+)['"]""", re.I)
 
 
@@ -68,6 +71,8 @@ def resolve_existing(candidate: Path) -> Path | None:
 def local_target(site: Path, page: Path, raw: str) -> Path | None:
     if raw.startswith(("mailto:", "tel:", "data:", "https://", "http://")):
         return None
+    if raw.startswith("/theme"):
+        return None
     parsed = urlparse(raw)
     if parsed.scheme or parsed.netloc:
         return None
@@ -91,13 +96,28 @@ def check_host(name: str, site: Path, errors: list[str]) -> int:
             errors.append(f"{name}/style.css does not follow prefers-color-scheme")
         if "#theme" in css_text or "theme:checked" in css_text:
             errors.append(f"{name}/style.css still contains a theme toggle")
+        if ".theme-choice" not in css_text:
+            errors.append(f"{name}/style.css is missing the theme control")
+    for theme_name in ("theme.css", "theme-system.css", "theme-light.css", "theme-dark.css"):
+        if not (site / theme_name).is_file():
+            errors.append(f"{name}/{theme_name} is missing")
     for page in html_files:
         rel = f"{name}/{page.relative_to(site).as_posix()}"
         text = page.read_text(encoding="utf-8")
         if BLANK_RE.search(text):
             errors.append(f"{rel}: target=_blank")
+        if HANDLER_RE.search(text):
+            errors.append(f"{rel}: inline event handler")
+        if JS_URL_RE.search(text):
+            errors.append(f"{rel}: javascript: URL")
+        if MIXED_RE.search(text):
+            errors.append(f"{rel}: mixed-content http:// subresource")
         if 'id="theme"' in text or "Toggle dark mode" in text:
-            errors.append(f"{rel}: theme toggle remains")
+            errors.append(f"{rel}: old checkbox theme toggle remains")
+        if 'class="theme-choice"' not in text or "/theme.css" not in text:
+            errors.append(f"{rel}: missing theme control or /theme.css")
+        if 'set=system' not in text or 'set=light' not in text or 'set=dark' not in text:
+            errors.append(f"{rel}: theme control is missing System/Light/Dark links")
         for match in SCRIPT_RE.finditer(text):
             errors.append(f"{rel}: <script> tag")
         parser = _Collector()
