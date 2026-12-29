@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.1",
+  "environment": "public",
+  "checkout_enabled": false,
+  "latest_release_id": "moose-money",
+  "featured_ids": [
+    "stack-visualizer",
+    "byte-lens",
+    "moose-money"
+  ],
+  "products": [
+    {
+      "id": "moose-money",
+      "name": "Moose Money",
+      "status": "available",
+      "category": "Personal finance",
+      "audiences": [
+        "individual"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "capabilities": [
+        "tsp-projection",
+        "sdp-projection"
+      ],
+      "url": "https://apps.moosematrix.com/money.html",
+      "offers": [
+        {
+          "type": "free",
+          "label": "Open TSP calculator",
+          "url": "https://m2.moosematrix.com/tools/tsp/"
+        },
+        {
+          "type": "free",
+          "label": "Open SDP calculator",
+          "url": "https://m2.moosematrix.com/tools/sdp/"
+        }
+      ]
+    },
+    {
+      "id": "stack-visualizer",
+      "name": "Stack Visualizer",
+      "status": "preview",
+      "category": "Developer tools",
+      "audiences": [
+        "individual",
+        "team"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "capabilities": [
+        "trace-example-function-call"
+      ],
+      "offers": [],
+      "url": "https://apps.moosematrix.com/stack.html",
+      "video": {
+        "file": "https://apps.moosematrix.com/assets/stack.mp4",
+        "poster": "https://apps.moosematrix.com/assets/stack.jpg",
+        "captions": "https://apps.moosematrix.com/assets/stack.vtt",
+        "title": "A function call in motion",
+        "transcript": "Main begins with x = 7. Calling double(7) adds a frame with a local result of 14. Returning removes that frame and leaves the caller with 14."
+      },
+      "download": {
+        "format": "text/html",
+        "offline": true,
+        "url": "https://apps.moosematrix.com/downloads/Stack-Visualizer.html",
+        "version": "preview-2",
+        "size_bytes": 564556,
+        "sha256": "0f5f3ece3f00dc98d2e8afbd40f1a6e8039f43f2ec2069b36d683e28ebedb8cc",
+        "access": "free"
+      }
+    },
+    {
+      "id": "byte-lens",
+      "name": "Byte Lens",
+      "status": "preview",
+      "category": "Developer tools",
+      "audiences": [
+        "individual"
+      ],
+      "platforms": [
+        "browser"
+      ],
+      "capabilities": [
+        "toggle-bits",
+        "signed-unsigned-byte"
+      ],
+      "offers": [],
+      "url": "https://apps.moosematrix.com/byte.html",
+      "download": {
+        "format": "text/html",
+        "offline": true,
+        "url": "https://apps.moosematrix.com/downloads/Byte-Lens.html",
+        "version": "preview-2",
+        "size_bytes": 350630,
+        "sha256": "051fdb42a8c8cbd5c4bf5a4a3e6afde38d74a05938cbf3eefa7ff18cd9c24ed9",
+        "access": "free"
+      }
+    },
+    {
+      "id": "moose-research",
+      "name": "Moose Research",
+      "status": "concept",
+      "category": "Knowledge management",
+      "audiences": [
+        "individual",
+        "team",
+        "business"
+      ],
+      "platforms": [
+        "self-hosted",
+        "managed"
+      ],
+      "capabilities": [
+        "organize-sources",
+        "shared-collections"
+      ],
+      "offers": [],
+      "url": "https://apps.moosematrix.com/developers.html"
+    }
+  ],
+  "documentation": "https://apps.moosematrix.com/developers.html"
+}

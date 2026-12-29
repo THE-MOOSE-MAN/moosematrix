@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://apps.moosematrix.com/sitemap.xml
