@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import html
 import html.parser
 import re
 import sys
@@ -16,9 +17,46 @@ HOSTS = {
 }
 SCRIPT_RE = re.compile(r"<script\b([^>]*)>", re.I)
 BLANK_RE = re.compile(r"""target\s*=\s*(['"]?)_blank\1""", re.I)
-HANDLER_RE = re.compile(r"""\son[a-z]+\s*=""", re.I)
-JS_URL_RE = re.compile(r"""(?:href|src|action)\s*=\s*['"]\s*javascript:""", re.I)
-MIXED_RE = re.compile(r"""(?:href|src|poster)\s*=\s*['"]http://""", re.I)
+URL_ATTRS = {"href", "src", "action", "poster", "formaction", "cite", "data", "srcset"}
+SUBRESOURCE_ATTRS = {"src", "poster", "data", "srcset"}
+CTRL_RE = re.compile(r"[\x00-\x20\x7f]+")
+
+
+def normalize_attr(value: str) -> str:
+    return CTRL_RE.sub("", html.unescape(value)).lower()
+
+
+class SecurityParser(html.parser.HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.problems: list[str] = []
+        self.csp = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_map = {name.lower(): (value or "") for name, value in attrs}
+        if tag == "meta" and attr_map.get("http-equiv", "").lower() == "content-security-policy":
+            self.csp = attr_map.get("content", "")
+        for name, value in attrs:
+            lname = name.lower()
+            if lname.startswith("on"):
+                self.problems.append(f"event handler {lname}")
+            if lname == "srcdoc":
+                self.problems.append("srcdoc attribute")
+            if value is None:
+                continue
+            norm = normalize_attr(value)
+            if lname in URL_ATTRS and "javascript:" in norm:
+                self.problems.append("javascript: URL")
+            mixed = lname in SUBRESOURCE_ATTRS or (tag == "link" and lname == "href")
+            if mixed and norm.startswith("http://"):
+                self.problems.append("mixed-content http:// subresource")
+
+
+def security_problems(text: str) -> list[str]:
+    parser = SecurityParser()
+    parser.feed(text)
+    parser.close()
+    return parser.problems
 HREF_RE = re.compile(r"""\b(?:href|src|poster)\s*=\s*['"]([^'"]+)['"]""", re.I)
 
 
@@ -61,10 +99,6 @@ def resolve_existing(candidate: Path) -> Path | None:
         return candidate
     if candidate.is_dir() and (candidate / "index.html").is_file():
         return candidate / "index.html"
-    if not candidate.suffix:
-        html = Path(str(candidate) + ".html")
-        if html.is_file():
-            return html
     return None
 
 
@@ -106,12 +140,20 @@ def check_host(name: str, site: Path, errors: list[str]) -> int:
         text = page.read_text(encoding="utf-8")
         if BLANK_RE.search(text):
             errors.append(f"{rel}: target=_blank")
-        if HANDLER_RE.search(text):
-            errors.append(f"{rel}: inline event handler")
-        if JS_URL_RE.search(text):
-            errors.append(f"{rel}: javascript: URL")
-        if MIXED_RE.search(text):
-            errors.append(f"{rel}: mixed-content http:// subresource")
+        for problem in security_problems(text):
+            errors.append(f"{rel}: {problem}")
+        scanner = SecurityParser()
+        scanner.feed(text)
+        scanner.close()
+        if "script-src 'none'" not in scanner.csp:
+            errors.append(f"{rel}: missing meta CSP with script-src 'none'")
+        if page.name not in {"index.html", "404.html"}:
+            errors.append(f"{rel}: page permalink file must be index.html")
+        for raw in HREF_RE.findall(text):
+            parsed = urlparse(raw)
+            host = parsed.hostname or ""
+            if parsed.path.endswith(".html") and (not parsed.scheme or host.endswith("moosematrix.com")):
+                errors.append(f"{rel}: internal href ends in .html: {raw}")
         if 'id="theme"' in text or "Toggle dark mode" in text:
             errors.append(f"{rel}: old checkbox theme toggle remains")
         if 'class="theme-choice"' not in text or "/theme.css" not in text:
@@ -139,6 +181,11 @@ def check_host(name: str, site: Path, errors: list[str]) -> int:
                 continue
             if resolve_existing(target) is None:
                 errors.append(f"{rel}: broken local link {raw}")
+    sitemap = site / "sitemap.xml"
+    if sitemap.is_file():
+        for loc in re.findall(r"<loc>([^<]+)</loc>", sitemap.read_text(encoding="utf-8")):
+            if urlparse(loc).path.endswith(".html"):
+                errors.append(f"{name}: sitemap entry ends in .html: {loc}")
     js_files = [p for p in site.rglob("*") if p.suffix.lower() in {".js", ".mjs", ".cjs"}]
     for path in js_files:
         errors.append(f"{name}: shipped JavaScript file {path.relative_to(site).as_posix()}")
