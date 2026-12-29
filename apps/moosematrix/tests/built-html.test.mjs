@@ -13,7 +13,7 @@ const between = (h, a, b) => { const i = h.indexOf(a); assert.ok(i >= 0, a); con
 const srText = (h1) => { const m = h1.match(/<span class="mmx-tw-sr">(.*?)<\/span><span class="mmx-tw-a"/); assert.ok(m, "mmx-tw-sr"); return { html: m[1], text: strip(m[1]) }; };
 const links = (h) => [...h.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], strip(m[2])]);
 const pages = ["index.html", "research.html", "library.html", "search.html", "lab.html", "builds.html", "about.html", "contact.html", "security.html", "subsidiaries.html", "privacy.html", "terms.html"];
-const NAV = [["/research", "Research"], ["https://mooseman.dev/writing.html", "Moose Mumbles"], ["https://m2.moosematrix.com/", "Moo$e Money"], ["https://store.moosematrix.com/", "Shop"], ["/about", "About"]];
+const NAV = [["/research", "Research"], ["https://mooseman.dev/writing.html", "Moose Mumbles"], ["https://store.moosematrix.com/", "Shop"], ["/about", "About"]];
 
 test("every page: tokens header with the moose-head nav, search overlay and footer; skip link targets #main", () => {
   for (const f of pages) {
@@ -53,7 +53,7 @@ test("Home: v5 hero, three selected projects, editorial row, merch and studio se
   assert.match(strip(hero), /FOR A MORE OPEN TOMORROW/);
   assert.match(hero, /<a class="mm-chip-link" href="\/search" data-mm-search-open="">/);
   const titles = [...i.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map((m) => strip(m[1]));
-  assert.deepEqual(titles, ["Assembly Stack Visualizer", "PROMETHEUS", "Moose Money / M2 \u2192"]);
+  assert.deepEqual(titles, ["Assembly Stack Visualizer", "PROMETHEUS", "Moose Money"]);
   const h2 = [...between(i, "<main", "</main>").matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => strip(m[1].replace(/<br\/?>/g, " ")));
   assert.deepEqual(h2, ["SELECTED PROJECTS", "FROM THE LIBRARY", "THE MOOSE LAB", "FROM THE MOOSE MAN", "TOOLS FOR CURIOUS MINDS.", "ABOUT THE STUDIO", "CONTACT"]);
   assert.ok(!/SAMPLE/.test(strip(i)), "no sample content on prod");

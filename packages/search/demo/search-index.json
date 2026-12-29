@@ -66,11 +66,11 @@
     {
       "id": "budget-tool",
       "title": "A plain budget spreadsheet",
-      "site": "m2",
+      "site": "moosematrix",
       "section": "money",
       "type": "tool",
-      "url": "https://m2.moosematrix.com/tools/budget/",
-      "summary": "Track money in and out without an app.",
+      "url": "https://moosematrix.com/builds",
+      "summary": "Track money in and out without an app. Coming soon.",
       "tags": [
         "money",
         "budget"

@@ -100,13 +100,13 @@ export default function Home() {
               <p className="mm-card-tags mm-micro">POSTGRES · PGVECTOR · SEARCH</p>
             </article>
             <article className="mm-project">
-              <div className="mm-project-top mm-micro"><span>03 / FINANCE</span><span>LIVE</span></div>
+              <div className="mm-project-top mm-micro"><span>03 / FINANCE</span><span>COMING SOON</span></div>
               <div className="mm-visual" aria-hidden="true" dangerouslySetInnerHTML={{ __html: GRAPH_ART }} />
               <h3>
-                <a className="mm-card-link" href="https://m2.moosematrix.com/">Moose Money / M2 →</a>
+                Moose Money
               </h3>
               <p>
-                Free military money tools: TSP growth and Savings Deposit Program calculators, live at m2.moosematrix.com.
+                Free military money tools: TSP growth and Savings Deposit Program calculators. Coming soon.
               </p>
               <p className="mm-micro mm-accent">Planned: options trade journal</p>
               <p className="mm-card-tags mm-micro">FINANCE · ANALYTICS · DATA</p>

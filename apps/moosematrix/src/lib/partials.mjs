@@ -28,7 +28,6 @@ export const HREF_MAP = {
 export const NAV = [
   { label: "Research", href: "/research", tick: 3, also: ["/builds", "/lab", "/library"] },
   { label: "Moose Mumbles", href: "https://mooseman.dev/writing.html", tick: 2 },
-  { label: "Moo$e Money", href: "https://m2.moosematrix.com/", tick: 1 },
   { label: "Shop", href: "https://store.moosematrix.com/", tick: 2 },
   { label: "About", href: "/about", tick: 3 },
 ];
@@ -77,6 +76,7 @@ export function loadPartials(dir = pinnedTokensDir()) {
   const read = (f) => stripComments(fs.readFileSync(path.join(dir, f), "utf8")).trim();
   const header = applyNav(mapHrefs(read("header.html")));
   let footer = mapHrefs(read("footer.html"));
+  footer = footer.replace(/\s*<a href="https:\/\/m2\.moosematrix\.com\/">Moose Money<\/a>/, "");
   footer = footer.replace(/(<nav class="mm-footer-col" aria-labelledby="mm-f-more">[\s\S]*?)(\n\s*<\/nav>)/, `$1\n        ${FOOTER_MORE}$2`);
   if (!footer.includes('href="/security"')) throw new Error("partials: footer More column not found");
   const search = mapHrefs(read("search.html"));

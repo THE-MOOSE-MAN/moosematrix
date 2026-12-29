@@ -17,8 +17,8 @@ const links = (html) => [...html.matchAll(/<a[^>]* href="([^"]+)"[^>]*>([^<]*)<\
 
 test("nav.json validates and has the expected main list", () => {
   validateNav(nav);
-  assert.deepEqual(nav.main.map((l) => l.id), ["research", "moose-mumbles", "money", "shop", "about"]);
-  assert.deepEqual(nav.main.map((l) => l.tick), [3, 2, 1, 2, 3]);
+  assert.deepEqual(nav.main.map((l) => l.id), ["research", "moose-mumbles", "shop", "about"]);
+  assert.deepEqual(nav.main.map((l) => l.tick), [3, 2, 2, 3]);
   assert.equal(nav.main.find((l) => l.id === "moose-mumbles").href, "https://mooseman.dev/writing.html");
   assert.deepEqual(nav.research.children.map((l) => l.id), ["projects", "lab", "library"]);
   assert.ok(!nav.main.some((l) => /home/i.test(l.label)), "no Home item");
