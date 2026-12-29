@@ -13,8 +13,10 @@ required **PR checks** job in `.github/workflows/ci.yml`.
   the WOFF2 font data and metadata).
 - `config.mjs`: the **fixed** binary allowlist with the expected count per extension, per
   profile. The scan prints actual vs expected and fails on any difference, so adding or removing a
-  tracked binary needs a reviewed change to this file. No CODEOWNERS protection is claimed for it
-  yet (CODEOWNERS enforcement is a separate owner decision).
+  tracked binary needs a reviewed change to this file. `.zip` files are opened and each entry is
+  scanned. Encrypted, zip64, or unsupported zip entries fail closed. A binary
+  inside a zip is searched as bytes. A bare unknown binary in the tree still fails closed. No CODEOWNERS protection is
+  claimed for it yet (CODEOWNERS enforcement is a separate owner decision).
 - `mask.mjs`: prints `::add-mask::` lines for the terms and their variants.
 - `scan.test.mjs`: self-tests, using canary placeholders only.
 

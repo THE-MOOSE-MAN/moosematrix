@@ -15,7 +15,7 @@
 // must find them (positive control).
 import { readFileSync, readdirSync, readlinkSync, lstatSync, mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { gunzipSync, brotliDecompressSync } from "node:zlib";
+import { gunzipSync, brotliDecompressSync, inflateRawSync } from "node:zlib";
 import { randomBytes } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
@@ -92,14 +92,71 @@ function scanStrings(strings, state, label, withLines) {
   }
 }
 
+const ZIP_MAX_ENTRIES = 5000;
+const ZIP_MAX_BYTES = 200 * 1024 * 1024;
+
+function zipEntries(buf) {
+  if (buf.length < 22) throw new ScanError("zip too small");
+  let eocd = -1;
+  const min = Math.max(0, buf.length - 22 - 65535);
+  for (let i = buf.length - 22; i >= min; i--) {
+    if (buf.readUInt32LE(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new ScanError("zip end record missing");
+  const count = buf.readUInt16LE(eocd + 10);
+  const cdSize = buf.readUInt32LE(eocd + 12);
+  const cdOff = buf.readUInt32LE(eocd + 16);
+  if (count === 0xffff || cdSize === 0xffffffff || cdOff === 0xffffffff) throw new ScanError("zip64 is not scanned");
+  if (count > ZIP_MAX_ENTRIES || cdOff + cdSize > buf.length) throw new ScanError("zip directory invalid");
+  const entries = [];
+  let off = cdOff;
+  let total = 0;
+  for (let n = 0; n < count; n++) {
+    if (off + 46 > buf.length || buf.readUInt32LE(off) !== 0x02014b50) throw new ScanError("zip directory entry invalid");
+    const flags = buf.readUInt16LE(off + 8);
+    const method = buf.readUInt16LE(off + 10);
+    const comp = buf.readUInt32LE(off + 20);
+    const uncomp = buf.readUInt32LE(off + 24);
+    const nameLen = buf.readUInt16LE(off + 28);
+    const extraLen = buf.readUInt16LE(off + 30);
+    const commentLen = buf.readUInt16LE(off + 32);
+    const localOff = buf.readUInt32LE(off + 42);
+    const name = buf.subarray(off + 46, off + 46 + nameLen).toString("utf8");
+    off += 46 + nameLen + extraLen + commentLen;
+    if (!name || name.includes("\0") || name.startsWith("/") || name.split("/").includes("..") || name.includes("\\")) {
+      throw new ScanError("zip entry path rejected");
+    }
+    if (name.endsWith("/")) continue;
+    if (flags & 1) throw new ScanError("encrypted zip entry");
+    if (method !== 0 && method !== 8) throw new ScanError("unsupported zip method");
+    if (comp === 0xffffffff || uncomp === 0xffffffff || localOff === 0xffffffff) throw new ScanError("zip64 is not scanned");
+    if (localOff + 30 > buf.length || buf.readUInt32LE(localOff) !== 0x04034b50) throw new ScanError("zip local header invalid");
+    const localName = buf.readUInt16LE(localOff + 26);
+    const localExtra = buf.readUInt16LE(localOff + 28);
+    const dataOff = localOff + 30 + localName + localExtra;
+    if (dataOff + comp > buf.length) throw new ScanError("zip entry truncated");
+    const packed = buf.subarray(dataOff, dataOff + comp);
+    const raw = method === 0 ? Buffer.from(packed) : inflateRawSync(packed);
+    if (raw.length !== uncomp) throw new ScanError("zip entry size mismatch");
+    total += raw.length;
+    if (total > ZIP_MAX_BYTES) throw new ScanError("zip expands too far");
+    entries.push({ name, raw });
+  }
+  return entries;
+}
+
 function scanBuffer(path, buf, state, depth = 0) {
   state.files++;
   state.bytes += buf.length;
   const label = state.label(path);
   const e = ext(path);
   if (Object.hasOwn(CONTAINERS, e) && depth < 3) {
-    const inner = CONTAINERS[e] === "gzip" ? gunzipSync(buf) : brotliDecompressSync(buf);
     state.files--; // the container is not a file of its own
+    if (CONTAINERS[e] === "zip") {
+      for (const entry of zipEntries(buf)) scanBuffer(`${path}!${entry.name}`, entry.raw, state, depth + 1);
+      return;
+    }
+    const inner = CONTAINERS[e] === "gzip" ? gunzipSync(buf) : brotliDecompressSync(buf);
     return scanBuffer(path.slice(0, -(e.length + 1)), inner, state, depth + 1);
   }
   if (Object.hasOwn(state.profile, e)) {
@@ -108,8 +165,12 @@ function scanBuffer(path, buf, state, depth = 0) {
     for (const p of parts) scanStrings([p.toString("utf8"), p.toString("latin1"), p.toString("utf16le"), swap16(p).toString("utf16le")], state, label, false);
     return;
   }
-  const v = textViews(buf, true);
+  // Zip entries that are not allowlisted binaries are still searched as bytes.
+  // A bare unknown binary in the tree still fails closed.
+  const inZip = path.includes("!");
+  const v = textViews(buf, !inZip);
   if (!v) throw new ScanError(`unknown binary${e ? ` (.${e})` : ""} not in config.mjs`);
+  if (inZip) scanStrings([path.slice(path.indexOf("!") + 1)], state, label, false);
   scanStrings(v, state, label, true);
 }
 

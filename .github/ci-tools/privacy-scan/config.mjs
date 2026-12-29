@@ -24,4 +24,5 @@ export const BINARY_PROFILES = Object.freeze({
 export const EXTRACTORS = Object.freeze({ png: "png", ico: "ico", woff2: "woff2" });
 
 // Compressed containers are decompressed and their content scanned (not counted as binaries).
-export const CONTAINERS = Object.freeze({ gz: "gzip", br: "brotli" });
+// zip entries are scanned the same way. Encrypted, zip64, or unsupported zip entries fail closed.
+export const CONTAINERS = Object.freeze({ gz: "gzip", br: "brotli", zip: "zip" });

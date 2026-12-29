@@ -114,6 +114,58 @@ test("a PNG with the canary in a tEXt / zTXt / iTXt chunk fails", () => {
   assert.equal(r.code, 1);
 });
 
+function zipStore(name, content) {
+  const data = Buffer.from(content);
+  const nameBuf = Buffer.from(name);
+  const crc = crc32(data) >>> 0;
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(20, 4);
+  local.writeUInt32LE(crc, 14);
+  local.writeUInt32LE(data.length, 18);
+  local.writeUInt32LE(data.length, 22);
+  local.writeUInt16LE(nameBuf.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(20, 4);
+  central.writeUInt16LE(20, 6);
+  central.writeUInt32LE(crc, 16);
+  central.writeUInt32LE(data.length, 20);
+  central.writeUInt32LE(data.length, 24);
+  central.writeUInt16LE(nameBuf.length, 28);
+  const localFull = Buffer.concat([local, nameBuf, data]);
+  const centralFull = Buffer.concat([central, nameBuf]);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(1, 8);
+  eocd.writeUInt16LE(1, 10);
+  eocd.writeUInt32LE(centralFull.length, 12);
+  eocd.writeUInt32LE(localFull.length, 16);
+  return Buffer.concat([localFull, centralFull, eocd]);
+}
+
+test("a zip is opened and its entries are scanned", () => {
+  const clean = tmp();
+  writeFileSync(join(clean, "pack.zip"), zipStore("readme.txt", "clean text\n"));
+  let r = run(["--dir", clean, "--profile", "none"]);
+  assert.equal(r.code, 0, r.out);
+  const dirty = tmp();
+  writeFileSync(join(dirty, "pack.zip"), zipStore("readme.txt", `note ${C}\n`));
+  r = run(["--dir", dirty, "--profile", "none"]);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /term #1 in pack\.zip!readme\.txt:1/);
+  const bad = tmp();
+  writeFileSync(join(bad, "pack.zip"), Buffer.from("not a zip"));
+  r = run(["--dir", bad, "--profile", "none"]);
+  assert.equal(r.code, 2);
+  assert.match(r.out, /term-scan error in pack\.zip/);
+  const binary = tmp();
+  writeFileSync(join(binary, "pack.zip"), zipStore("asset.jpg", Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0x00]), Buffer.from(C)])));
+  r = run(["--dir", binary, "--profile", "none"]);
+  assert.equal(r.code, 1);
+  assert.match(r.out, /term #1 in pack\.zip!asset\.jpg:/);
+});
+
 test("an unknown binary type fails, and a malformed allowlisted binary fails closed", () => {
   const d = treeLike();
   writeFileSync(join(d, "blob.bin"), Buffer.from([0xde, 0xad, 0xbe, 0xef, 0xff, 0xfe, 0x00, 0x81]));
