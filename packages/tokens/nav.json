@@ -1,11 +1,11 @@
 {
   "$schema": "./nav.schema.json",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "main": [
     { "id": "research", "label": "Research", "href": "https://moosematrix.com/research/", "tick": 3 },
     { "id": "moose-mumbles", "label": "Moose Mumbles", "href": "https://mooseman.dev/writing.html", "tick": 2 },
     { "id": "money", "label": "Moo$e Money", "href": "https://m2.moosematrix.com/", "tick": 1 },
-    { "id": "shop", "label": "Shop", "href": "https://merch.moosematrix.com/", "tick": 2 },
+    { "id": "shop", "label": "Shop", "href": "https://store.moosematrix.com/", "tick": 2 },
     { "id": "about", "label": "About", "href": "https://moosematrix.com/about/", "tick": 3 }
   ],
   "research": {
@@ -35,7 +35,7 @@
     "merch": {
       "label": "Shop",
       "items": [
-        { "id": "merch-home", "label": "Shop", "href": "https://merch.moosematrix.com/" }
+        { "id": "merch-home", "label": "Shop", "href": "https://store.moosematrix.com/" }
       ]
     }
   },

@@ -13,7 +13,7 @@ const between = (h, a, b) => { const i = h.indexOf(a); assert.ok(i >= 0, a); con
 const srText = (h1) => { const m = h1.match(/<span class="mmx-tw-sr">(.*?)<\/span><span class="mmx-tw-a"/); assert.ok(m, "mmx-tw-sr"); return { html: m[1], text: strip(m[1]) }; };
 const links = (h) => [...h.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], strip(m[2])]);
 const pages = ["index.html", "research.html", "library.html", "search.html", "lab.html", "builds.html", "about.html", "contact.html", "security.html", "subsidiaries.html", "privacy.html", "terms.html"];
-const NAV = [["/research", "Research"], ["https://mooseman.dev/writing.html", "Moose Mumbles"], ["https://m2.moosematrix.com/", "Moo$e Money"], ["https://merch.moosematrix.com/", "Shop"], ["/about", "About"]];
+const NAV = [["/research", "Research"], ["https://mooseman.dev/writing.html", "Moose Mumbles"], ["https://m2.moosematrix.com/", "Moo$e Money"], ["https://store.moosematrix.com/", "Shop"], ["/about", "About"]];
 
 test("every page: tokens header with the moose-head nav, search overlay and footer; skip link targets #main", () => {
   for (const f of pages) {

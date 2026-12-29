@@ -44,8 +44,8 @@ const DOORS: Door[] = [
   },
   {
     name: "Shop",
-    href: "https://merch.moosematrix.com",
-    subdomain: "merch.moosematrix.com",
+    href: "https://store.moosematrix.com",
+    subdomain: "store.moosematrix.com",
     desc: "Moose Merch. The first drop is in the works.",
     status: "Coming soon",
     focus: ["Moose Merch", "First drop"],

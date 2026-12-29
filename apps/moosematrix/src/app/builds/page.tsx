@@ -53,8 +53,8 @@ const PROJECTS: Build[] = [
   },
   {
     name: "Moose Merch",
-    host: "merch.moosematrix.com",
-    href: "https://merch.moosematrix.com",
+    host: "store.moosematrix.com",
+    href: "https://store.moosematrix.com",
     status: "In development",
     desc: "The first drop: shirts, crew necks, stickers, hats and mugs. Test shop for now.",
     cta: "See the drop",

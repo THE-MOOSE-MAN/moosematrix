@@ -18,7 +18,7 @@ export const ORIGINS = Object.freeze({
   moosematrix: "https://moosematrix.com",
   mooseman: "https://mooseman.dev",
   m2: "https://m2.moosematrix.com",
-  merch: "https://merch.moosematrix.com",
+  merch: "https://store.moosematrix.com",
 });
 export const SITES = Object.freeze(Object.keys(ORIGINS));
 /** @type {readonly string[]} */

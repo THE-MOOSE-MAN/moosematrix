@@ -8,7 +8,7 @@ const STUDIO: FooterLink[] = [
   { label: "Research & Development", href: "/builds" },
   { label: "Moose Mumbles", href: "https://mooseman.dev/writing.html", external: true },
   { label: "Moo$e Money", href: "https://m2.moosematrix.com", external: true },
-  { label: "Shop", href: "https://merch.moosematrix.com", external: true },
+  { label: "Shop", href: "https://store.moosematrix.com", external: true },
 ];
 
 const COMPANY: FooterLink[] = [

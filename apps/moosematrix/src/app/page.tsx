@@ -20,7 +20,7 @@ const QUICK = [
   { href: "/library", icon: "▤", label: "Library" },
   { href: "/search?q=reverse%20engineering", icon: "⌘", label: "Reverse Engineering" },
   { href: "https://mooseman.dev/writing.html", icon: "⚑", label: "Moose Mumbles" },
-  { href: "https://merch.moosematrix.com/", icon: "♧", label: "Shop" },
+  { href: "https://store.moosematrix.com/", icon: "♧", label: "Shop" },
 ];
 
 export default function Home() {
@@ -183,7 +183,7 @@ export default function Home() {
             TOOLS FOR<br />CURIOUS MINDS.
           </h2>
           <p>Apparel, gear, and limited editions for builders, researchers, and people who ask “how?”</p>
-          <a className="mm-outline-button" href="https://merch.moosematrix.com/">
+          <a className="mm-outline-button" href="https://store.moosematrix.com/">
             VISIT MOOSE MERCH <span aria-hidden="true">→</span>
           </a>
           <p className="mm-micro mm-muted">TECHNICAL / FUNCTIONAL / UNDERSTATED</p>

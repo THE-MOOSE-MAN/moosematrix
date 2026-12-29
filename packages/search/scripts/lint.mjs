@@ -46,7 +46,7 @@ const SHIPPED_RULES = [
 ];
 const ALLOWED_URLS = [
   "https://moosematrix.com", "https://mooseman.dev", "https://m2.moosematrix.com",
-  "https://merch.moosematrix.com", "http://www.w3.org/2000/svg", "https://json-schema.org/draft/2020-12/schema",
+  "https://store.moosematrix.com", "http://www.w3.org/2000/svg", "https://json-schema.org/draft/2020-12/schema",
 ];
 
 function walk(dir, out = []) {

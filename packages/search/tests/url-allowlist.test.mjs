@@ -19,7 +19,7 @@ const ACCEPT = [
   ["https://MOOSEMATRIX.com:443/a", "https://moosematrix.com/a"],
   ["https://mooseman.dev/writing.html", "https://mooseman.dev/writing.html"],
   ["https://m2.moosematrix.com/", "https://m2.moosematrix.com/"],
-  ["https://merch.moosematrix.com/", "https://merch.moosematrix.com/"],
+  ["https://store.moosematrix.com/", "https://store.moosematrix.com/"],
 ];
 
 test("lookalike and non-https URLs are rejected", () => {

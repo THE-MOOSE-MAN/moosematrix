@@ -13,7 +13,7 @@ export const HREF_MAP = {
   "/projects/": "/builds", // the live projects page (R&D); /projects/ comes with the Projects phase
   "/library/": "/library",
   "/lab/": "/lab",
-  "/shop/": "https://merch.moosematrix.com/", // same target as the current site's Shop link
+  "/shop/": "https://store.moosematrix.com/", // same target as the current site's Shop link
   "/about/": "/about",
   "/about/#contact": "/contact", // the live contact page
   "/search/": "/search",
@@ -29,7 +29,7 @@ export const NAV = [
   { label: "Research", href: "/research", tick: 3, also: ["/builds", "/lab", "/library"] },
   { label: "Moose Mumbles", href: "https://mooseman.dev/writing.html", tick: 2 },
   { label: "Moo$e Money", href: "https://m2.moosematrix.com/", tick: 1 },
-  { label: "Shop", href: "https://merch.moosematrix.com/", tick: 2 },
+  { label: "Shop", href: "https://store.moosematrix.com/", tick: 2 },
   { label: "About", href: "/about", tick: 3 },
 ];
 const MENU_EXTRA = ['<a href="https://mooseman.dev/">The Moose Man</a>', '<a href="/search" data-mm-search-open>Search</a>'];

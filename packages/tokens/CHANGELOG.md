@@ -2,6 +2,10 @@
 
 All notable changes to `@moosematrix/tokens`. Versions follow semver; release tags are `tokens-vX.Y.Z`.
 
+## 0.1.5 — unreleased
+
+- Shop links point at `https://store.moosematrix.com/`. The href allowlist still accepts `merch.moosematrix.com` while that host redirects.
+
 ## 0.1.4 — unreleased
 
 - Point The Moose Man nav, footer and site-row links at `https://mooseman.dev/` and Moose Mumbles at `https://mooseman.dev/writing.html`. The href allowlist accepts `mooseman.dev`.
