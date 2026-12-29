@@ -12,7 +12,7 @@
     {
       "id": "moose-money",
       "name": "Moose Money",
-      "status": "available",
+      "status": "coming-soon",
       "category": "Personal finance",
       "audiences": [
         "individual"
@@ -25,18 +25,7 @@
         "sdp-projection"
       ],
       "url": "https://apps.moosematrix.com/money/",
-      "offers": [
-        {
-          "type": "free",
-          "label": "Open TSP calculator",
-          "url": "https://m2.moosematrix.com/tools/tsp/"
-        },
-        {
-          "type": "free",
-          "label": "Open SDP calculator",
-          "url": "https://m2.moosematrix.com/tools/sdp/"
-        }
-      ]
+      "offers": []
     },
     {
       "id": "stack-visualizer",
