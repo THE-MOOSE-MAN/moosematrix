@@ -2,9 +2,9 @@
 
 All notable changes to `@moosematrix/tokens`. Versions follow semver; release tags are `tokens-vX.Y.Z`.
 
-## 0.1.5 — unreleased
+## 0.1.6 — unreleased
 
-- Shop links point at `https://store.moosematrix.com/`. The href allowlist still accepts `merch.moosematrix.com` while that host redirects.
+- Shop links point at `https://store.moosematrix.com/`. The href allowlist still accepts `merch.moosematrix.com` while that host redirects. This version follows the m2 retirement bump to 0.1.5 and changes only the shop href.
 
 ## 0.1.4 — unreleased
 

@@ -1,6 +1,6 @@
 {
   "$schema": "./nav.schema.json",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "main": [
     { "id": "research", "label": "Research", "href": "https://moosematrix.com/research/", "tick": 3 },
     { "id": "moose-mumbles", "label": "Moose Mumbles", "href": "https://mooseman.dev/writing.html", "tick": 2 },
