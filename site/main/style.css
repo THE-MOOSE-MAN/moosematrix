@@ -442,6 +442,14 @@ footer a:hover {text-decoration:underline}
 /* Shared no-JS theme control. Active state is marked by /theme.css. */
 .cookies { width: 100%; border-collapse: collapse; margin: 1rem 0 1.25rem; }
 .cookies th, .cookies td { border: 1px solid var(--rule); padding: .55rem .7rem; text-align: left; vertical-align: top; }
+@media (max-width: 44rem) {
+  .cookies, .cookies tbody, .cookies tr, .cookies td { display: block; }
+  .cookies thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cookies tr { border: 1px solid var(--rule); }
+  .cookies td { border: 0; overflow-wrap: anywhere; }
+  .cookies td + td { border-top: 1px solid var(--rule); }
+  .cookies td::before { display: block; content: attr(data-label); font-weight: 700; }
+}
 .theme-choice { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin: .65rem var(--gutter, 1rem); }
 .theme-choice a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: .35rem .7rem; border: 1px solid var(--rule, #d9e1dc); border-radius: .45rem; color: var(--ink, inherit); background: var(--page, transparent); font-size: .92rem; }
 .theme-choice a:focus-visible { outline: 2px solid var(--brand, #164e3c); outline-offset: 3px; }
