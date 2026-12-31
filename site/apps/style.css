@@ -145,34 +145,54 @@ header {position:sticky;top:0;z-index:20;background:var(--page)}
 .filters label,.jump a {padding:.55rem 1rem;font-size:.94rem;border:1px solid var(--rule);border-radius:2rem}
 .filters label:has(:checked) {background:var(--ink);color:var(--page);border-color:var(--ink)}
 .shelf:has(#released:checked) .preview,.shelf:has(#previews:checked) .live {display:none}
-.arc {--slot:min(32vw,324px);display:flex;width:min(100%,1200px);margin:2rem auto 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;text-align:center;padding-block:14px 1.2rem}
+.arc {--slot:min(32vw,324px);display:flex;width:min(100%,calc(3 * var(--slot)));margin:2rem auto 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent;text-align:center;padding-block:14px 1.2rem}
 .arc:before,.arc:after {content:"";flex:0 0 calc((100% - var(--slot)) / 2)}
-.arc article {flex:0 0 var(--slot);scroll-snap-align:center;min-width:0;scroll-margin-block:21rem}
-.arc a {display:block}
+/* Keep the snapport one slot wide. A desktop fragment link must move the
+   rail even when the entire target cover is already in the viewport. */
+.arc {scroll-padding-inline:calc((100% - var(--slot)) / 2)}
+.arc article {position:relative;flex:0 0 var(--slot);scroll-snap-align:center;min-width:0;scroll-margin-block:21rem}
 .arc .jacket {width:78%;margin:auto}
-.arc span {display:inline-block;padding:.55rem 1rem;margin-top:1.75rem;font-size:1rem;font-weight:700}
-.arc a:focus-visible {outline-offset:-2px}
+.arc .center {position:absolute;inset:0;border-radius:inherit;cursor:pointer}
+.arc .center:focus-visible {outline-offset:-5px}
+.arc .launch {display:inline-block;padding:.55rem 1rem;margin-top:1.75rem;font-size:1rem;font-weight:700}
+.arc .launch:hover {text-decoration:underline}
 .arc .live {scroll-initial-target:nearest}
-.jump {margin-top:1rem}
-.jump a {border:0;color:var(--dim)}
-.jump a:hover {color:var(--ink);text-decoration:underline}
+.jump {margin-top:.4rem}
+.jump a {background:var(--canvas);color:var(--brand);font-weight:700}
+.jump a:hover,.jump a:focus-visible {background:var(--soft);border-color:var(--brand)}
+@media(max-width:800px) {
+ .arc .center {display:none}
+ .arc .launch:before {content:"";position:absolute;inset:0}
+}
+/* Where supported the snapped cover itself opens the app. In every
+   browser the text link below each cover always opens it directly. */
+@supports (container-type:scroll-state) {
+ .arc article {container-type:scroll-state}
+ @media(max-width:800px) {
+  @container not scroll-state(snapped:x) {
+   .arc .launch:not(:focus-visible) {opacity:0}
+  }
+ }
+ @container scroll-state(snapped:x) {
+  .arc .center {display:none}
+  .arc .launch:before {content:"";position:absolute;inset:0}
+ }
+}
 @media(prefers-reduced-motion:no-preference){
  .arc {scroll-behavior:smooth}
  @supports (animation-timeline:view(inline)) and (view-timeline:--tile inline){
    .arc article {view-timeline:--tile inline}
-   .arc .jacket,.arc span {animation:fade linear both;animation-timeline:--tile}
-   .arc .jacket {animation-name:orbit;transform-origin:50% 150%}
+   .arc .jacket {animation:orbit linear both;animation-timeline:--tile;transform-origin:50% 65%}
    @keyframes orbit {
-    0%,20% {transform:rotate(-17deg) translateY(8%) scale(.72);opacity:.66}
+    0%,20% {transform:rotate(-17deg) translateY(1%) scale(.78);opacity:.83}
     48%,52% {transform:none;opacity:1}
-    80%,100% {transform:rotate(17deg) translateY(8%) scale(.72);opacity:.66}
+    80%,100% {transform:rotate(17deg) translateY(1%) scale(.78);opacity:.83}
    }
-   @keyframes fade {0%,32%,68%,100% {opacity:0} 46%,54% {opacity:1}}
-   .arc article:focus-within a>* {animation:none}
+   .arc .jacket:has(:focus-visible) {animation:none}
  }
  @supports not (animation-timeline:view(inline)) {
-   .arc article:has(~ :target) .jacket {transform:translateY(11%) scale(.82) rotate(-15deg)}
-   .arc article:target ~ article .jacket {transform:translateY(11%) scale(.82) rotate(15deg)}
+   .arc article:has(~ :target) .jacket {transform:translateY(1%) scale(.79) rotate(-15deg)}
+   .arc article:target ~ article .jacket {transform:translateY(1%) scale(.79) rotate(15deg)}
  }
 }
 .list {padding-block:var(--gap)}
